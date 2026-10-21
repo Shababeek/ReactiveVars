@@ -249,6 +249,9 @@ namespace Shababeek.Sequencing
 
             currentStepIndex = index;
             status = SequenceStatus.Started;
+            // Initialize() just left every step Inactive. Without this the current step ignores
+            // CompleteStep(), so NextStep() from a restored child (e.g. a day's End step) is a no-op.
+            steps[currentStepIndex].MarkStartedSilently();
         }
 
         /// <summary>

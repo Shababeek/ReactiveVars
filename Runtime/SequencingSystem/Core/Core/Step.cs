@@ -96,6 +96,13 @@ namespace Shababeek.Sequencing
             _parentSequence = parent;
         }
 
+        /// <summary>
+        /// Marks the step as Started without raising events or invoking onStarted, so a later
+        /// CompleteStep() advances the parent. Used when restoring a sequence to a step whose
+        /// side effects are already in place.
+        /// </summary>
+        internal void MarkStartedSilently() => status = SequenceStatus.Started;
+
         private async void CheckAudioCompletion()
         {
             if (audioObject != null) audioObject.Stop();
