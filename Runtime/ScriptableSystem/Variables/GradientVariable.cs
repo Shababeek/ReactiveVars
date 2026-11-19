@@ -174,45 +174,6 @@ namespace Shababeek.ReactiveVars
         /// Gets whether the gradient is valid (not null).
         /// </summary>
         public bool IsValid => Value != null;
-
-        // Equality operators
-        public static bool operator ==(GradientVariable a, GradientVariable b)
-        {
-            if (ReferenceEquals(a, b)) return true;
-            if (ReferenceEquals(a, null) || ReferenceEquals(b, null)) return false;
-            return ReferenceEquals(a.Value, b.Value);
-        }
-
-        public static bool operator !=(GradientVariable a, GradientVariable b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(GradientVariable a, Gradient b)
-        {
-            if (ReferenceEquals(a, null)) return b == null;
-            return ReferenceEquals(a.Value, b);
-        }
-
-        public static bool operator !=(GradientVariable a, Gradient b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(Gradient a, GradientVariable b)
-        {
-            return b == a;
-        }
-
-        public static bool operator !=(Gradient a, GradientVariable b)
-        {
-            return !(b == a);
-        }
-
-        // Use reference equality for Equals (standard object behavior)
-        // Use == operator for value comparison in code
-        public override bool Equals(object obj) => ReferenceEquals(this, obj);
-        public override int GetHashCode() => base.GetHashCode();
     }
 
     /// <summary>

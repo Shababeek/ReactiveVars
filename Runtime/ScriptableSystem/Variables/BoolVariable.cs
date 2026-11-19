@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Shababeek.ReactiveVars
 {
     /// <summary>
-    /// Scriptable variable that stores a boolean value with logical operator support.
+    /// Scriptable variable that stores a boolean value.
     /// </summary>
     [CreateAssetMenu(menuName = "Shababeek/ReactiveVars/Variables/BoolVariable")]
     public class BoolVariable : ScriptableVariable<bool>
@@ -16,80 +16,8 @@ namespace Shababeek.ReactiveVars
             Value = !Value;
         }
 
-        public static bool operator ==(BoolVariable a, BoolVariable b)
-        {
-            if (ReferenceEquals(a, b)) return true;
-            if (ReferenceEquals(a, null) || ReferenceEquals(b, null)) return false;
-            return a.Value == b.Value;
-        }
-
-        public static bool operator !=(BoolVariable a, BoolVariable b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(BoolVariable a, bool b)
-        {
-            if (ReferenceEquals(a, null)) return false;
-            return a.Value == b;
-        }
-
-        public static bool operator !=(BoolVariable a, bool b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(bool a, BoolVariable b)
-        {
-            if (ReferenceEquals(b, null)) return false;
-            return b.Value == a;
-        }
-
-        public static bool operator !=(bool a, BoolVariable b)
-        {
-            return !(b == a);
-        }
-
-        // Logical operators
-        public static bool operator &(BoolVariable a, BoolVariable b)
-        {
-            return a.Value && b.Value;
-        }
-
-        public static bool operator &(BoolVariable a, bool b)
-        {
-            return a.Value && b;
-        }
-
-        public static bool operator &(bool a, BoolVariable b)
-        {
-            return b.Value && a;
-        }
-
-        public static bool operator |(BoolVariable a, BoolVariable b)
-        {
-            return a.Value || b.Value;
-        }
-
-        public static bool operator |(BoolVariable a, bool b)
-        {
-            return a.Value || b;
-        }
-
-        public static bool operator |(bool a, BoolVariable b)
-        {
-            return b.Value || a;
-        }
-
-        public static bool operator !(BoolVariable a)
-        {
-            return !a.Value;
-        }
-
-        // Use reference equality for Equals (standard object behavior)
-        // Use == operator for value comparison in code
-        public override bool Equals(object obj) => ReferenceEquals(this, obj);
-        public override int GetHashCode() => base.GetHashCode();
+        /// <summary>True when the variable is assigned, like any Unity object. Read <see cref="ScriptableVariable{T}.Value"/> for the stored bool.</summary>
+        public static implicit operator bool(BoolVariable variable) => (Object)variable != null;
     }
 
     /// <summary>

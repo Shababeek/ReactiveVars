@@ -204,45 +204,6 @@ namespace Shababeek.ReactiveVars
                 UpdateWrapModes();
             }
         }
-
-        // Equality operators
-        public static bool operator ==(AnimationCurveVariable a, AnimationCurveVariable b)
-        {
-            if (ReferenceEquals(a, b)) return true;
-            if (ReferenceEquals(a, null) || ReferenceEquals(b, null)) return false;
-            return ReferenceEquals(a.Value, b.Value);
-        }
-
-        public static bool operator !=(AnimationCurveVariable a, AnimationCurveVariable b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(AnimationCurveVariable a, AnimationCurve b)
-        {
-            if (ReferenceEquals(a, null)) return b == null;
-            return ReferenceEquals(a.Value, b);
-        }
-
-        public static bool operator !=(AnimationCurveVariable a, AnimationCurve b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(AnimationCurve a, AnimationCurveVariable b)
-        {
-            return b == a;
-        }
-
-        public static bool operator !=(AnimationCurve a, AnimationCurveVariable b)
-        {
-            return !(b == a);
-        }
-
-        // Use reference equality for Equals (standard object behavior)
-        // Use == operator for value comparison in code
-        public override bool Equals(object obj) => ReferenceEquals(this, obj);
-        public override int GetHashCode() => base.GetHashCode();
     }
 
     /// <summary>

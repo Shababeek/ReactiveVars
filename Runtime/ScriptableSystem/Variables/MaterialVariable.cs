@@ -8,17 +8,6 @@ namespace Shababeek.ReactiveVars
     [CreateAssetMenu(menuName = "ReactiveVars/Variables/MaterialVariable")]
     public class MaterialVariable : ScriptableVariable<Material>
     {
-        public static bool operator ==(MaterialVariable a, MaterialVariable b)
-        {
-            if (ReferenceEquals(a, b)) return true;
-            if (ReferenceEquals(a, null) || ReferenceEquals(b, null)) return false;
-            return a.Value == b.Value;
-        }
-
-        public static bool operator !=(MaterialVariable a, MaterialVariable b) => !(a == b);
-
-        public override bool Equals(object obj) => ReferenceEquals(this, obj);
-        public override int GetHashCode() => base.GetHashCode();
     }
 
     /// <summary>

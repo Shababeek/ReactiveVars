@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Shababeek.ReactiveVars
 {
     /// <summary>
-    /// Scriptable variable that stores a float value with full arithmetic operator support.
+    /// Scriptable variable that stores a float value.
     /// </summary>
 
     [CreateAssetMenu(menuName = "Shababeek/ReactiveVars/Variables/FloatVariable")]
@@ -31,137 +31,6 @@ namespace Shababeek.ReactiveVars
 
         /// <inheritdoc/>
         public override void Clamp(float min, float max) => Value = Mathf.Clamp(Value, min, max);
-
-        #endregion
-
-        #region Operators
-
-        public static bool operator ==(FloatVariable a, FloatVariable b)
-        {
-            if (ReferenceEquals(a, b)) return true;
-            if (ReferenceEquals(a, null) || ReferenceEquals(b, null)) return false;
-            return Mathf.Approximately(a.Value, b.Value);
-        }
-
-
-        public static bool operator !=(FloatVariable a, FloatVariable b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(FloatVariable a, float b)
-        {
-            if (ReferenceEquals(a, null)) return false;
-            return Mathf.Approximately(a.Value, b);
-        }
-
-        public static bool operator !=(FloatVariable a, float b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(float a, FloatVariable b)
-        {
-            return b == a;
-        }
-
-        public static bool operator !=(float a, FloatVariable b)
-        {
-            return !(b == a);
-        }
-
-        // Arithmetic operators
-        public static float operator +(FloatVariable a, FloatVariable b)
-        {
-            if (a == null || b == null) return 0f;
-            return a.Value + b.Value;
-        }
-
-        public static float operator +(FloatVariable a, float b)
-        {
-            if (a == null) return b;
-            return a.Value + b;
-        }
-
-        public static float operator +(float a, FloatVariable b)
-        {
-            if (b == null) return a;
-            return a + b.Value;
-        }
-
-        public static float operator -(FloatVariable a, FloatVariable b)
-        {
-            if (a == null || b == null) return 0f;
-            return a.Value - b.Value;
-        }
-
-        public static float operator -(FloatVariable a, float b)
-        {
-            if (a == null) return -b;
-            return a.Value - b;
-        }
-
-        public static float operator -(float a, FloatVariable b)
-        {
-            if (b == null) return a;
-            return a - b.Value;
-        }
-
-        public static float operator *(FloatVariable a, FloatVariable b)
-        {
-            if (a == null || b == null) return 0f;
-            return a.Value * b.Value;
-        }
-
-        public static float operator *(FloatVariable a, float b)
-        {
-            if (a == null) return 0f;
-            return a.Value * b;
-        }
-
-        public static float operator *(float a, FloatVariable b)
-        {
-            if (b == null) return 0f;
-            return a * b.Value;
-        }
-
-        public static float operator /(FloatVariable a, FloatVariable b)
-        {
-            if (a == null || b == null || Mathf.Approximately(b.Value, 0f)) return 0f;
-            return a.Value / b.Value;
-        }
-
-        public static float operator /(FloatVariable a, float b)
-        {
-            if (a == null || Mathf.Approximately(b, 0f)) return 0f;
-            return a.Value / b;
-        }
-
-        public static float operator /(float a, FloatVariable b)
-        {
-            if (b == null || Mathf.Approximately(b.Value, 0f)) return 0f;
-            return a / b.Value;
-        }
-
-        // Use reference equality for Equals (standard object behavior)
-        // Use == operator for value comparison in code
-        public override bool Equals(object obj) => ReferenceEquals(this, obj);
-        public override int GetHashCode() => base.GetHashCode();
-
-        // Increment and decrement operators
-        public static FloatVariable operator ++(FloatVariable variable)
-        {
-            if (variable != null)
-                variable.Value++;
-            return variable;
-        }
-
-        public static FloatVariable operator --(FloatVariable variable)
-        {
-            if (variable != null)
-                variable.Value--;
-            return variable;
-        }
 
         #endregion
     }

@@ -14,10 +14,20 @@ All notable changes to Reactive Vars are recorded here.
 - `ScriptableVariable<T>.Raise(data)` now sets the value and notifies once. It used to notify twice, first with the old value and then with `data`, and never stored `data`.
 - `Init(value)` and `Reset(value)` are obsolete in favour of `SetValueWithoutNotify`; `Reset()` is obsolete in favour of `ResetToDefault()`.
 - Variable types with their own `OnEnable` must now override the base method and call it.
+- **Variables convert implicitly to their value type**, so `floatVariable + 1f`, `Mathf.Lerp(a, floatVariable, t)` and `string s = textVariable` work without per-type operators.
+- `if (boolVariable)` still means "is assigned", like any Unity object, and so does converting a `BoolVariable` to `bool`. Read `.Value` for the stored bool.
 - Binders set to **Poll** are now run from one shared update. Binders in **Subscribe** mode no longer have a per-frame update of their own.
 
 ### Fixed
+- `Vector2Reference`, `Vector2IntReference` and `Vector3Reference` were missing `[Serializable]`.
 - **Poll mode did nothing on about 20 binders.** Binders with their own `Update` for smoothing (the Color, Fill, Position, Rotation, Scale, Canvas Group and similar binders) hid the base class update that did the polling, so setting them to Poll had no effect.
 
 ### Removed
+- **The per-type operators** on Float, Int, Bool, Enum, Vector, Color, Text and the other variable types (`==`, `!=`, arithmetic and logic). Arithmetic and comparisons with plain values keep working through the implicit conversion. **Behaviour changes:**
+  - `a == b` on two variables compares the assets, not their values. Use `a.Value == b.Value`.
+  - `variable == null` is Unity's normal null check again, including destroyed objects.
+  - A null variable in arithmetic throws instead of counting as zero.
+  - Dividing by zero is no longer turned into zero.
+  - Float comparisons are exact; use `Mathf.Approximately` where needed.
+  - `!boolVariable`, `a & b` and `boolVariable == true` test assignment, not the value. Use `.Value`.
 - **The UniRx dependency.** Events are still plain `IObservable<T>`. **Migration:** replace `using UniRx;` with `using Shababeek.ReactiveVars.Rx;`. Scripts that keep UniRx and name the `Unit` type must add `using Unit = Shababeek.ReactiveVars.Rx.Unit;`.

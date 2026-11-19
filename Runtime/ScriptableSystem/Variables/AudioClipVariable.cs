@@ -61,44 +61,5 @@ namespace Shababeek.ReactiveVars
         /// Gets whether the audio clip is valid (not null).
         /// </summary>
         public bool IsValid => Value != null;
-
-        // Equality operators
-        public static bool operator ==(AudioClipVariable a, AudioClipVariable b)
-        {
-            if (ReferenceEquals(a, b)) return true;
-            if (ReferenceEquals(a, null) || ReferenceEquals(b, null)) return false;
-            return a.Value == b.Value;
-        }
-
-        public static bool operator !=(AudioClipVariable a, AudioClipVariable b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(AudioClipVariable a, AudioClip b)
-        {
-            if (ReferenceEquals(a, null)) return false;
-            return a.Value == b;
-        }
-
-        public static bool operator !=(AudioClipVariable a, AudioClip b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(AudioClip a, AudioClipVariable b)
-        {
-            return b == a;
-        }
-
-        public static bool operator !=(AudioClip a, AudioClipVariable b)
-        {
-            return !(b == a);
-        }
-
-        // Use reference equality for Equals (standard object behavior)
-        // Use == operator for value comparison in code
-        public override bool Equals(object obj) => ReferenceEquals(this, obj);
-        public override int GetHashCode() => base.GetHashCode();
     }
 }

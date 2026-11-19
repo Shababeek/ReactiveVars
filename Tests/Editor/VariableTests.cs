@@ -336,58 +336,27 @@ namespace Shababeek.ReactiveVars.Tests
         }
 
         [Test]
-        public void OperatorAddReturnsCorrectValue()
+        public void ConvertsImplicitlyToItsValue()
         {
-            var a = CreateFloat(10f);
-            var b = CreateFloat(20f);
-            Assert.AreEqual(30f, a + b);
-            Assert.AreEqual(15f, a + 5f);
-            Assert.AreEqual(15f, 5f + a);
-        }
-
-        [Test]
-        public void OperatorSubtractReturnsCorrectValue()
-        {
-            var a = CreateFloat(20f);
-            var b = CreateFloat(5f);
-            Assert.AreEqual(15f, a - b);
-            Assert.AreEqual(15f, a - 5f);
-        }
-
-        [Test]
-        public void OperatorMultiplyReturnsCorrectValue()
-        {
-            var a = CreateFloat(5f);
+            var a = CreateFloat(2f);
             var b = CreateFloat(3f);
-            Assert.AreEqual(15f, a * b);
-            Assert.AreEqual(25f, a * 5f);
+
+            float sum = a + b;
+            Assert.AreEqual(5f, sum);
+            Assert.AreEqual(4f, Mathf.Max(a, 4f));
+            Assert.IsTrue(a < b);
+            Assert.IsTrue(a == 2f);
+            Assert.IsFalse(a == null);
         }
 
         [Test]
-        public void OperatorDivideReturnsCorrectValue()
+        public void TwoVariablesWithTheSameValueAreDifferentAssets()
         {
-            var a = CreateFloat(20f);
-            var b = CreateFloat(4f);
-            Assert.AreEqual(5f, a / b);
-            Assert.AreEqual(10f, a / 2f);
-        }
+            var a = CreateFloat(2f);
+            var b = CreateFloat(2f);
 
-        [Test]
-        public void OperatorDivideByZeroReturnsZero()
-        {
-            var a = CreateFloat(10f);
-            Assert.AreEqual(0f, a / 0f);
-        }
-
-        [Test]
-        public void OperatorEqualityUsesApproximately()
-        {
-            var a = CreateFloat(1.0f);
-            var b = CreateFloat(1.0f);
-            Assert.IsTrue(a == b);
-            Assert.IsFalse(a != b);
-            Assert.IsTrue(a == 1.0f);
-            Assert.IsTrue(1.0f == a);
+            Assert.IsFalse(a == b);
+            Assert.IsTrue(a.Value == b.Value);
         }
     }
 
@@ -492,55 +461,6 @@ namespace Shababeek.ReactiveVars.Tests
             Assert.AreEqual(7, v.AsInt);
         }
 
-        [Test]
-        public void OperatorAddReturnsCorrectValue()
-        {
-            var a = CreateInt(10);
-            var b = CreateInt(20);
-            Assert.AreEqual(30, a + b);
-            Assert.AreEqual(15, a + 5);
-        }
-
-        [Test]
-        public void OperatorSubtractReturnsCorrectValue()
-        {
-            var a = CreateInt(20);
-            var b = CreateInt(5);
-            Assert.AreEqual(15, a - b);
-        }
-
-        [Test]
-        public void OperatorMultiplyReturnsCorrectValue()
-        {
-            var a = CreateInt(5);
-            var b = CreateInt(3);
-            Assert.AreEqual(15, a * b);
-        }
-
-        [Test]
-        public void OperatorDivideReturnsCorrectValue()
-        {
-            var a = CreateInt(20);
-            var b = CreateInt(4);
-            Assert.AreEqual(5, a / b);
-        }
-
-        [Test]
-        public void OperatorDivideByZeroReturnsZero()
-        {
-            var a = CreateInt(10);
-            Assert.AreEqual(0, a / 0);
-        }
-
-        [Test]
-        public void OperatorEqualityWorks()
-        {
-            var a = CreateInt(5);
-            var b = CreateInt(5);
-            Assert.IsTrue(a == b);
-            Assert.IsTrue(a == 5);
-            Assert.IsTrue(5 == a);
-        }
     }
 
     [TestFixture]
@@ -564,53 +484,14 @@ namespace Shababeek.ReactiveVars.Tests
         }
 
         [Test]
-        public void LogicalAndOperator()
+        public void UsedAsACondition_MeansAssigned_NotTheValue()
         {
-            var a = CreateBool(true);
-            var b = CreateBool(false);
-            Assert.IsFalse(a & b);
+            var assignedButFalse = CreateBool(false);
+            BoolVariable missing = null;
 
-            b.Value = true;
-            Assert.IsTrue(a & b);
-            Assert.IsTrue(a & true);
-            Assert.IsFalse(a & false);
-            Assert.IsTrue(true & a);
-        }
-
-        [Test]
-        public void LogicalOrOperator()
-        {
-            var a = CreateBool(true);
-            var b = CreateBool(false);
-            Assert.IsTrue(a | b);
-
-            a.SetValueWithoutNotify(false);
-            b.SetValueWithoutNotify(false);
-            Assert.IsFalse(a | b);
-            Assert.IsTrue(a | true);
-            Assert.IsTrue(true | a);
-        }
-
-        [Test]
-        public void LogicalNotOperator()
-        {
-            var v = CreateBool(true);
-            Assert.IsFalse(!v);
-
-            v.SetValueWithoutNotify(false);
-            Assert.IsTrue(!v);
-        }
-
-        [Test]
-        public void EqualityOperators()
-        {
-            var a = CreateBool(true);
-            var b = CreateBool(true);
-            Assert.IsTrue(a == b);
-            Assert.IsFalse(a != b);
-            Assert.IsTrue(a == true);
-            Assert.IsTrue(true == a);
-            Assert.IsFalse(a == false);
+            Assert.IsTrue(assignedButFalse ? true : false);
+            Assert.IsFalse(missing ? true : false);
+            Assert.IsFalse(assignedButFalse.Value);
         }
     }
 

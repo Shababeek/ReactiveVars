@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Shababeek.ReactiveVars
 {
     /// <summary>
-    /// Scriptable variable that stores an integer value with full arithmetic operator support.
+    /// Scriptable variable that stores an integer value.
     /// </summary>
     [CreateAssetMenu(menuName = "Shababeek/ReactiveVars/Variables/IntVariable")]
     public class IntVariable : NumericalVariable<int>
@@ -69,133 +69,6 @@ namespace Shababeek.ReactiveVars
         {
             Value = Mathf.Clamp(Value, min, max);
         }
-
-        #endregion
-
-        #region Operators
-
-        public static IntVariable operator ++(IntVariable variable)
-        {
-            variable.Value++;
-            return variable;
-        }
-
-        public static IntVariable operator --(IntVariable variable)
-        {
-            variable.Value--;
-            return variable;
-        }
-
-        public static bool operator ==(IntVariable a, IntVariable b)
-        {
-            if (ReferenceEquals(a, b)) return true;
-            if (ReferenceEquals(a, null) || ReferenceEquals(b, null)) return false;
-            return a.Value == b.Value;
-        }
-
-        public static bool operator !=(IntVariable a, IntVariable b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(IntVariable a, int b)
-        {
-            if (ReferenceEquals(a, null)) return false;
-            return a.Value == b;
-        }
-
-        public static bool operator !=(IntVariable a, int b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(int a, IntVariable b)
-        {
-            return b == a;
-        }
-
-        public static bool operator !=(int a, IntVariable b)
-        {
-            return !(b == a);
-        }
-
-        // Arithmetic operators
-        public static int operator +(IntVariable a, IntVariable b)
-        {
-            if (a == null || b == null) return 0;
-            return a.Value + b.Value;
-        }
-
-        public static int operator +(IntVariable a, int b)
-        {
-            if (a == null) return b;
-            return a.Value + b;
-        }
-
-        public static int operator +(int a, IntVariable b)
-        {
-            if (b == null) return a;
-            return a + b.Value;
-        }
-
-        public static int operator -(IntVariable a, IntVariable b)
-        {
-            if (a == null || b == null) return 0;
-            return a.Value - b.Value;
-        }
-
-        public static int operator -(IntVariable a, int b)
-        {
-            if (a == null) return -b;
-            return a.Value - b;
-        }
-
-        public static int operator -(int a, IntVariable b)
-        {
-            if (b == null) return a;
-            return a - b.Value;
-        }
-
-        public static int operator *(IntVariable a, IntVariable b)
-        {
-            if (a == null || b == null) return 0;
-            return a.Value * b.Value;
-        }
-
-        public static int operator *(IntVariable a, int b)
-        {
-            if (a == null) return 0;
-            return a.Value * b;
-        }
-
-        public static int operator *(int a, IntVariable b)
-        {
-            if (b == null) return 0;
-            return a * b.Value;
-        }
-
-        public static int operator /(IntVariable a, IntVariable b)
-        {
-            if (a == null || b == null || b.Value == 0) return 0;
-            return a.Value / b.Value;
-        }
-
-        public static int operator /(IntVariable a, int b)
-        {
-            if (a == null || b == 0) return 0;
-            return a.Value / b;
-        }
-
-        public static int operator /(int a, IntVariable b)
-        {
-            if (b == null || b.Value == 0) return 0;
-            return a / b.Value;
-        }
-
-        // Use reference equality for Equals (standard object behavior)
-        // Use == operator for value comparison in code
-        public override bool Equals(object obj) => ReferenceEquals(this, obj);
-        public override int GetHashCode() => base.GetHashCode();
 
         #endregion
     }

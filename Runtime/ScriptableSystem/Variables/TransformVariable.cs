@@ -154,44 +154,5 @@ namespace Shababeek.ReactiveVars
         /// Gets the up direction vector of the transform.
         /// </summary>
         public Vector3 Up => Value != null ? Value.up : Vector3.up;
-
-        // Equality operators
-        public static bool operator ==(TransformVariable a, TransformVariable b)
-        {
-            if (ReferenceEquals(a, b)) return true;
-            if (ReferenceEquals(a, null) || ReferenceEquals(b, null)) return false;
-            return a.Value == b.Value;
-        }
-
-        public static bool operator !=(TransformVariable a, TransformVariable b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(TransformVariable a, Transform b)
-        {
-            if (ReferenceEquals(a, null)) return false;
-            return a.Value == b;
-        }
-
-        public static bool operator !=(TransformVariable a, Transform b)
-        {
-            return !(a == b);
-        }
-
-        public static bool operator ==(Transform a, TransformVariable b)
-        {
-            return b == a;
-        }
-
-        public static bool operator !=(Transform a, TransformVariable b)
-        {
-            return !(b == a);
-        }
-
-        // Use reference equality for Equals (standard object behavior)
-        // Use == operator for value comparison in code
-        public override bool Equals(object obj) => ReferenceEquals(this, obj);
-        public override int GetHashCode() => base.GetHashCode();
     }
 }

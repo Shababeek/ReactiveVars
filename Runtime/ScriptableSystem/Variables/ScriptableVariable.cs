@@ -61,6 +61,9 @@ namespace Shababeek.ReactiveVars
             }
         }
 
+        /// <summary>Reads the value, so a variable can be used where its value type is expected.</summary>
+        public static implicit operator T(ScriptableVariable<T> variable) => variable.Value;
+
         /// <summary>Sets the value without raising any events or notifying subscribers.</summary>
         public void SetValueWithoutNotify(T newValue)
         {
