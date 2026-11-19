@@ -1,5 +1,5 @@
 using System;
-using UniRx;
+using Shababeek.ReactiveVars.Rx;
 
 namespace Shababeek.ReactiveVars
 {

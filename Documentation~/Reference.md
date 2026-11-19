@@ -13,7 +13,7 @@ Technical overview: source map, architecture, quick lookup tables, and links to 
 | `Shababeek.ReactiveVars.Editor` | Editor scripts                                                  | Custom inspectors, sequence graph                      |
 
 
-The Runtime asmdef references **UniRx**, **TextMeshPro**, and optionally the **Input System** (scripting define `REACTIVE_VARS_INPUT_SYSTEM`). See [CONTRIBUTING.md](../CONTRIBUTING.md) in the package root.
+The Runtime asmdef references **TextMeshPro** and optionally the **Input System** (scripting define `REACTIVE_VARS_INPUT_SYSTEM`). See [CONTRIBUTING.md](../CONTRIBUTING.md) in the package root.
 
 ## Reactive Vars window (editor)
 
@@ -52,7 +52,25 @@ This is an **editor-only** tool. For a **runtime** on-screen variable list, use 
 
 Full member tables: [ScriptableVariable.md](ScriptableVariable.md).
 
-## UniRx usage
+## Observables
+
+Events and variables expose plain `IObservable<T>`. The helpers that make it pleasant to use live in the namespace `Shababeek.ReactiveVars.Rx`, inside this package; there is no third-party dependency.
+
+| Type | What it is |
+|---|---|
+| `Subject<T>` | A stream you can publish to and subscribe to |
+| `Subscribe(x => ...)` | Lambda subscription; returns an `IDisposable` |
+| `Do`, `Where`, `Select`, `AsUnitObservable`, `Take`, `Merge`, `DistinctUntilChanged`, `ThrottleFirst` | The operators the packages use |
+| `CompositeDisposable`, `AddTo(group)`, `AddTo(gameObject)` | Dispose many subscriptions together, or with an object |
+| `unityEvent.AsObservable()` | A UnityEvent as a stream |
+| `Unit` | The value carried by events without data |
+
+Behaviour worth knowing:
+
+- **A subscriber that throws does not break the others.** The exception is logged with its stack trace and the remaining subscribers still receive the value. The failing subscriber stays subscribed.
+- **Destroyed subscribers are removed.** If the object behind a subscription was destroyed without disposing it, the subscription is dropped with a warning the next time a value is sent. This is reliable when the handler is a method on a component. For a lambda that captures other objects it depends on Unity raising `MissingReferenceException`, which the editor does. A player build usually raises `NullReferenceException` instead, which is logged like any other failing subscriber and not removed, so dispose your subscriptions.
+- Names match UniRx on purpose, so migrating a script is usually one line: replace `using UniRx;` with `using Shababeek.ReactiveVars.Rx;`. If a file needs both, add `using Unit = Shababeek.ReactiveVars.Rx.Unit;` to say which `Unit` it means.
+
 
 - Subscribe in `OnEnable`, store `IDisposable`, **dispose in `OnDisable`** to avoid leaks across scene unloads.
 - `OnValueChanged` is a hot observable: pair `SetValueWithoutNotify` on the write side with **Poll** mode on binders when updating every frame.

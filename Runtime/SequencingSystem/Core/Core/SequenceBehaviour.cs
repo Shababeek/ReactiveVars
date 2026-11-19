@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Shababeek.ReactiveVars;
-using UniRx;
+using Shababeek.ReactiveVars.Rx;
 using UnityEngine;
 using UnityEngine.Events;
 #if REACTIVE_VARS_INPUT_SYSTEM

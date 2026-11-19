@@ -1,4 +1,4 @@
-using UniRx;
+using Shababeek.ReactiveVars.Rx;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -18,7 +18,7 @@ namespace Shababeek.ReactiveVars
     /// <summary>
     /// Base class for components that bind a ScriptableVariable to a target.
     /// Handles disposable lifecycle, null checks, subscription, and change callbacks.
-    /// UniRx usage is isolated here so child classes stay reactive-framework-agnostic.
+    /// Subscription handling is isolated here so child classes stay simple.
     /// </summary>
     /// <typeparam name="T">The ScriptableVariable type this binder works with.</typeparam>
     public abstract class VariableBinder<T> : MonoBehaviour where T : ScriptableVariable

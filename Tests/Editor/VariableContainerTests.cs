@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
-using UniRx;
+using Shababeek.ReactiveVars.Rx;
 using UnityEngine;
 
 namespace Shababeek.ReactiveVars.Tests

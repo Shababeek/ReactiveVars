@@ -168,7 +168,7 @@ namespace Shababeek.ReactiveVars
 
     /// <summary>
     /// A reference that can point to either a FloatVariable or use a constant float value.
-    /// Provides type-safe float variable handling with UniRx integration.
+    /// Provides type-safe float variable handling with observable support.
     /// </summary>
     /// <remarks>
     /// This class allows you to reference either a ScriptableObject FloatVariable or use

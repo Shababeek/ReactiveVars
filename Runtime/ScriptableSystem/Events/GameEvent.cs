@@ -1,5 +1,5 @@
 using System;
-using UniRx;
+using Shababeek.ReactiveVars.Rx;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,7 +11,7 @@ namespace Shababeek.ReactiveVars
     /// <typeparam name="T">The type of data associated with this event</typeparam>
     /// <remarks>
     /// This generic class extends GameEvent to support events with data payloads.
-    /// It provides both UnityEvent integration and UniRx IObservable support.
+    /// It provides both UnityEvent integration and IObservable support.
     /// </remarks>
     /// <example>
     /// <code>
@@ -77,7 +77,7 @@ namespace Shababeek.ReactiveVars
     /// </summary>
     /// <remarks>
     /// This class provides the foundation for the event system, integrating Unity's event system
-    /// with UniRx observables. It can be used directly for simple events or extended for events with data.
+    /// with observables. It can be used directly for simple events or extended for events with data.
     /// </remarks>
     /// <example>
     /// <code>
@@ -112,7 +112,7 @@ namespace Shababeek.ReactiveVars
         /// </summary>
         /// <remarks>
         /// This method invokes the UnityEvent, which can trigger connected systems
-        /// in the inspector, and notifies all UniRx subscribers.
+        /// in the inspector, and notifies all subscribers.
         /// </remarks>
         public virtual void Raise() => onRaised.Invoke();
     }

@@ -9,7 +9,7 @@ Inspector-first data binding, events, tweens, and sequencing for Unity. This fol
 ## Where do I start?
 
 - **Designer / level / UI:** Read **[Getting Started](GettingStarted.md)** (5 minutes), then **[Recipes](Recipes.md)** for copy-paste setups. Use **[Glossary](Glossary.md)** when a term is unclear. Stuck? **[FAQ](FAQ.md)**.
-- **Programmer:** Skim Getting Started, then **[ScriptableVariable reference](ScriptableVariable.md)** and **[Reference for programmers](Reference.md)** (assemblies, architecture, driver/binder tables, UniRx notes).
+- **Programmer:** Skim Getting Started, then **[ScriptableVariable reference](ScriptableVariable.md)** and **[Reference for programmers](Reference.md)** (assemblies, architecture, driver/binder tables, observables).
 
 ---
 

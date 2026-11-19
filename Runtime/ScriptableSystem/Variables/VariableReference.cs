@@ -1,12 +1,12 @@
 using System;
 using UnityEngine;
-using UniRx;
+using Shababeek.ReactiveVars.Rx;
 
 namespace Shababeek.ReactiveVars
 {
     /// <summary>
     /// A reference that can point to either a ScriptableVariable or use a constant value.
-    /// Provides UniRx integration for reactive programming.
+    /// Provides observable support for reactive programming.
     /// </summary>
     [Serializable]
     public class VariableReference<T>
