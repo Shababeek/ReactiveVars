@@ -17,8 +17,9 @@ namespace Shababeek.ReactiveVars
         [Tooltip("Wrap mode for values after the end of the curve.")]
         [SerializeField] private WrapMode _postWrapMode = WrapMode.Clamp;
 
-        private void OnEnable()
+        protected override void OnEnable()
         {
+            base.OnEnable();
             if (Value == null)
             {
                 Value = AnimationCurve.Linear(0f, 0f, 1f, 1f);

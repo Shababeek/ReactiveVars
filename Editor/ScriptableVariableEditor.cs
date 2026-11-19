@@ -18,7 +18,17 @@ namespace Shababeek.Interactions.Editors
 
         public override void OnInspectorGUI()
         {
-            DrawDefaultInspector();
+            var variable = (ScriptableVariable)target;
+            if (variable.AlwaysRevertsAfterPlay)
+            {
+                serializedObject.Update();
+                DrawPropertiesExcluding(serializedObject, "playModeChanges");
+                serializedObject.ApplyModifiedProperties();
+            }
+            else
+            {
+                DrawDefaultInspector();
+            }
 
             EditorGUILayout.Space(10);
             DrawSceneReferences();

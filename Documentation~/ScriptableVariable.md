@@ -27,10 +27,30 @@ Right-click in the Project window: **Create > Shababeek > ReactiveVars > Variabl
 | `IObservable<Unit> OnRaised` | Untyped notification — fires on any change (inherited from `GameEvent`). |
 | `void SetValueWithoutNotify(T)` | Sets the value silently — no events, no subscribers notified. Use when a driver or tween is pushing values every frame and you want to avoid per-frame event overhead. Pair with Poll mode binders on the read side. |
 | `void Raise()` | Manually notify all subscribers of the current value. |
-| `void Raise(T data)` | Notify subscribers with a specific value. |
-| `void Init(T value)` | Set the value without raising events. Intended for initialization. |
-| `void Reset()` | Reset the value to `default(T)` without raising events. |
-| `void Reset(T value)` | Reset to a specific value without raising events. |
+| `void Raise(T data)` | Sets the value and notifies subscribers once. Same as assigning `Value`. |
+| `void ResetToDefault()` | Sets the value to `default(T)` without raising events. |
+| `PlayModeChanges PlayModeChanges` | Whether the editor reverts this variable when Play Mode ends. See below. |
+
+`Init(T)`, `Reset(T)` and `Reset()` still compile but are obsolete: the first two did the same as `SetValueWithoutNotify`, and `Reset()` is now `ResetToDefault()`.
+
+## Play Mode changes
+
+Every variable has a **Play Mode Changes** setting in its Inspector.
+
+| Option | What happens when you stop playing |
+|---|---|
+| **Revert** (default) | The value goes back to what it was when Play Mode started. Use it for game state: score, health, flags, the current step. |
+| **Keep** | The value you ended with stays in the asset. Use it for values you tune while playing: speeds, colours, curves. |
+
+This only concerns the editor. A build never writes variables to disk, so every launch starts from the saved value; Revert makes the editor behave the same way.
+
+- The value reverted to is the one the asset held when you pressed Play, including edits you had not saved yet.
+- Reverting is silent: no change events are raised.
+- When Play Mode ends, every subscriber still attached to a variable or event is detached, whatever the setting. This matters when domain reload is turned off.
+- Transform and GameObject variables always revert and do not show the setting, because a reference to an object from a finished play session is dead.
+- If you write your own variable type and give it an `OnEnable`, declare it `protected override void OnEnable()` and call `base.OnEnable()`. Otherwise a variable that is first loaded during play is not reverted.
+
+**Variable Resetter** is still the tool for restoring values in the middle of a game, for example when a scene unloads.
 
 ## Numerical Variables
 

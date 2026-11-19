@@ -8,6 +8,9 @@ namespace Shababeek.ReactiveVars
     [CreateAssetMenu(menuName = "Shababeek/ReactiveVars/Variables/GameObjectVariable")]
     public class GameObjectVariable : ScriptableVariable<GameObject>
     {
+        /// <inheritdoc/>
+        public override bool AlwaysRevertsAfterPlay => true;
+
         /// <summary>
         /// Sets the active state of the GameObject.
         /// </summary>

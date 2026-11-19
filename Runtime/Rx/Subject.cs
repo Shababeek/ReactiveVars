@@ -105,6 +105,11 @@ namespace Shababeek.ReactiveVars.Rx
             Stop();
         }
 
+        internal void ClearObservers()
+        {
+            _observers = NoObservers;
+        }
+
         private IObserver<T>[] Stop()
         {
             var observers = _observers;

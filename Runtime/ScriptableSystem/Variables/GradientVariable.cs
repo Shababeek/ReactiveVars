@@ -8,8 +8,9 @@ namespace Shababeek.ReactiveVars
     [CreateAssetMenu(menuName = "Shababeek/ReactiveVars/Variables/GradientVariable")]
     public class GradientVariable : ScriptableVariable<Gradient>
     {
-        private void OnEnable()
+        protected override void OnEnable()
         {
+            base.OnEnable();
             if (Value != null) return;
             Value = new Gradient();
             // Set default gradient (white to black)

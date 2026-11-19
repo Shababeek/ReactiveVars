@@ -8,6 +8,9 @@ namespace Shababeek.ReactiveVars
     [CreateAssetMenu(menuName = "Shababeek/ReactiveVars/Variables/TransformVariable")]
     public class TransformVariable : ScriptableVariable<Transform>
     {
+        /// <inheritdoc/>
+        public override bool AlwaysRevertsAfterPlay => true;
+
         /// <summary>
         /// Sets the world position of the transform.
         /// </summary>

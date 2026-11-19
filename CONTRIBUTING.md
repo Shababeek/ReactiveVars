@@ -15,10 +15,10 @@ Thank you for helping improve ReactiveVars. This document covers how the package
 ## Assemblies
 
 - **Runtime** — `Runtime/Shababeek.ReactiveVars.asmdef`  
-  References **UniRx**, **TextMeshPro**, and optionally the **Input System** (see below).
+  References **TextMeshPro** and optionally the **Input System** (see below).
 
 - **Editor** — `Editor/Shababeek.ReactiveVars.Editor.asmdef`  
-  References the Runtime assembly, Editor APIs, and UniRx where needed.
+  References the Runtime assembly and Editor APIs.
 
 - **Tests** — `Tests/*.asmdef` files reference Runtime and/or Editor as appropriate for the test type.
 

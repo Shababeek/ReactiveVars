@@ -24,8 +24,6 @@ namespace Shababeek.ReactiveVars
     /// floatVar.Value = 42f;
     /// </code>
     /// </example>
-    [CreateAssetMenu(menuName = "Shababeek/ReactiveVars/Variables/ScriptableVariable")]
-    [Serializable]
     public class ScriptableVariable<T> : ScriptableVariable, IObservable<T>
     {
         [Header("Variable Value")] [Tooltip("The current value stored by this scriptable variable.")] [SerializeField]
@@ -171,6 +169,19 @@ namespace Shababeek.ReactiveVars
     /// </remarks>
     public abstract class ScriptableVariable : GameEvent
     {
+        [Tooltip("What happens in the editor to changes made while playing. Revert puts the value back to what it was when Play Mode started. Keep leaves the changed value in the asset. A build always starts from the saved value.")]
+        [SerializeField] private PlayModeChanges playModeChanges = PlayModeChanges.Revert;
+
+        /// <summary>Whether the editor puts this variable back to its pre-play value when Play Mode ends.</summary>
+        public PlayModeChanges PlayModeChanges
+        {
+            get => AlwaysRevertsAfterPlay ? PlayModeChanges.Revert : playModeChanges;
+            set => playModeChanges = value;
+        }
+
+        /// <summary>True for variables that must never keep Play Mode values, such as scene references.</summary>
+        public virtual bool AlwaysRevertsAfterPlay => false;
+
         /// <summary>
         /// Returns a string representation of the variable's value.
         /// </summary>
@@ -185,5 +196,15 @@ namespace Shababeek.ReactiveVars
         /// Gets the variable's current value as an object.
         /// </summary>
         public abstract object GetValue();
+    }
+
+    /// <summary>What the editor does with changes made to a variable while playing.</summary>
+    public enum PlayModeChanges
+    {
+        /// <summary>Put the value back to what it was when Play Mode started.</summary>
+        Revert,
+
+        /// <summary>Leave the changed value in the asset.</summary>
+        Keep
     }
 }
