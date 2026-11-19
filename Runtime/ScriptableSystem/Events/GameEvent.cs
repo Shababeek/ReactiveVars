@@ -28,7 +28,7 @@ namespace Shababeek.ReactiveVars
     [Serializable]
     public abstract class GameEvent<T> : GameEvent
     {
-        private new readonly Subject<T> _onRaised = new();
+        private readonly Subject<T> _onRaised = new();
         
         /// <summary>
         /// Observable stream for when this event is raised with data.
@@ -60,15 +60,14 @@ namespace Shababeek.ReactiveVars
         /// </remarks>
         public void Raise(T data)
         {
-            try
-            {
-                Raise();
-                _onRaised.OnNext(data);
-            }
-            catch (Exception e)
-            {
-                Debug.LogError($"Error raising GameEvent<{typeof(T).Name}>: {e}");
-            }
+            Raise();
+            _onRaised.OnNext(data);
+        }
+
+        internal override void ClearSubscribers()
+        {
+            base.ClearSubscribers();
+            _onRaised.ClearObservers();
         }
     }
 
@@ -115,5 +114,21 @@ namespace Shababeek.ReactiveVars
         /// in the inspector, and notifies all subscribers.
         /// </remarks>
         public virtual void Raise() => onRaised.Invoke();
+
+#if UNITY_EDITOR
+        internal static Action<GameEvent> LoadedInEditor;
+#endif
+
+        protected virtual void OnEnable()
+        {
+#if UNITY_EDITOR
+            LoadedInEditor?.Invoke(this);
+#endif
+        }
+
+        internal virtual void ClearSubscribers()
+        {
+            onRaised.RemoveAllListeners();
+        }
     }
 }

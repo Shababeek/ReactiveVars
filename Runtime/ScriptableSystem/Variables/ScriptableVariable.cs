@@ -67,10 +67,10 @@ namespace Shababeek.ReactiveVars
             value = newValue;
         }
 
-        public void Init(T value)
-        {
-            this.value = value;
-        }
+        /// <summary>Old name of <see cref="SetValueWithoutNotify"/>.</summary>
+        [Obsolete("Use SetValueWithoutNotify.")]
+        public void Init(T value) => SetValueWithoutNotify(value);
+
         /// <summary>
         /// Raises the game event with the current value.
         /// </summary>
@@ -84,25 +84,10 @@ namespace Shababeek.ReactiveVars
             _onValueChanged.OnNext(value);
         }
 
-        /// <summary>
-        /// Raises the game event with the provided data.
-        /// </summary>
-        /// <param name="data">The data to raise the event with</param>
-        /// <remarks>
-        /// This method raises both the base game event and the value change event with
-        /// the specified data. Any errors during the raise process are logged.
-        /// </remarks>
+        /// <summary>Sets the value and notifies subscribers once. Same as assigning <see cref="Value"/>.</summary>
         public void Raise(T data)
         {
-            try
-            {
-                Raise();
-                _onValueChanged.OnNext(data);
-            }
-            catch (Exception e)
-            {
-                Debug.LogError($"Error raising ScriptableVariable<{typeof(T).Name}>: {e}");
-            }
+            Value = data;
         }
 
         /// <summary>
@@ -128,9 +113,7 @@ namespace Shababeek.ReactiveVars
             return value?.ToString() ?? "null";
         }
 
-        /// <summary>
-        /// DON'T USE THIS METHOD
-        /// </summary>
+        /// <summary>Sets the value from an untyped object and notifies subscribers. Logs an error when the type does not match.</summary>
        public override void SetValue(object value)
         {
             if (value is T typedValue)
@@ -149,14 +132,24 @@ namespace Shababeek.ReactiveVars
             return Value;
         }
 
-        public void Reset(T value)
+        /// <summary>Sets the value to the type's default without notifying subscribers.</summary>
+        public void ResetToDefault()
         {
-            this.value = value;
+            value = default;
         }
 
-        public void Reset()
+        /// <summary>Old name of <see cref="SetValueWithoutNotify"/>.</summary>
+        [Obsolete("Use SetValueWithoutNotify.")]
+        public void Reset(T value) => SetValueWithoutNotify(value);
+
+        /// <summary>Old name of <see cref="ResetToDefault"/>. Unity also calls it from the Inspector's Reset menu.</summary>
+        [Obsolete("Use ResetToDefault.")]
+        public void Reset() => ResetToDefault();
+
+        internal override void ClearSubscribers()
         {
-            this.value = default;
+            base.ClearSubscribers();
+            _onValueChanged.ClearObservers();
         }
     }
 

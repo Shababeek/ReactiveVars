@@ -44,40 +44,32 @@ namespace Shababeek.ReactiveVars.Tests
     {
         // ScriptableVariable<T> extends GameEvent<T>, so we can test via FloatVariable
         [Test]
-        public void RaiseWithDataPassesDataToOnRaisedData()
+        public void RaiseWithData_StoresTheValueAndNotifiesOnce()
         {
             var v = ScriptableObject.CreateInstance<FloatVariable>();
-            float received = -1f;
-            var sub = v.OnValueChanged.Subscribe(val => received = val);
+            v.SetValueWithoutNotify(10f);
+            var received = new System.Collections.Generic.List<float>();
+            var sub = v.OnValueChanged.Subscribe(received.Add);
 
             v.Raise(42f);
 
-            // Raise(T) calls Raise() which calls OnNext(DefaultValue) then OnNext(data)
-            // So last received value should be 42f
-            Assert.AreEqual(42f, received);
+            CollectionAssert.AreEqual(new[] { 42f }, received);
+            Assert.AreEqual(42f, v.Value);
+            Assert.AreEqual(10f, v.PreviousValue);
             sub.Dispose();
         }
 
         [Test]
-        public void RaiseWithoutDataUsesDefaultValue()
+        public void RaiseWithoutData_NotifiesWithTheCurrentValue()
         {
             var v = ScriptableObject.CreateInstance<FloatVariable>();
             v.SetValueWithoutNotify(10f);
             float received = -1f;
             var sub = v.OnValueChanged.Subscribe(val => received = val);
 
-            // ScriptableVariable overrides Raise() to call _onValueChanged.OnNext(value)
-            // But the base GameEvent<T>.Raise() also calls _onRaised.OnNext(DefaultValue)
             v.Raise();
 
-            // The ScriptableVariable.Raise() overrides GameEvent<T>.Raise()
-            // It calls base.Raise() then _onValueChanged.OnNext(value)
-            // base.Raise() is GameEvent.Raise() which fires the UnityEvent
-            // So OnRaisedData is the Subject<T> in GameEvent<T>
-            // Actually, ScriptableVariable<T> has `new Subject<T> _onValueChanged`
-            // and its own Raise() calls base.Raise() then _onValueChanged.OnNext(value)
-            // The GameEvent<T>._onRaised is hidden by `new` keyword
-            // Let's just verify OnValueChanged works
+            Assert.AreEqual(10f, received);
             sub.Dispose();
         }
 

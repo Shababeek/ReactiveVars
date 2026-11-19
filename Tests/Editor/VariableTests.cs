@@ -144,7 +144,7 @@ namespace Shababeek.ReactiveVars.Tests
         public void ResetSetsToDefault()
         {
             var v = CreateFloat(100f);
-            v.Reset();
+            v.ResetToDefault();
             Assert.AreEqual(0f, v.Value);
         }
 
