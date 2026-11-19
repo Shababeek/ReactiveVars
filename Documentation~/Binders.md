@@ -43,7 +43,7 @@ Every binder exposes an **Update Mode** dropdown with two options:
 
 ### Poll Mode
 
-- Binder reads the value every frame in `Update()`
+- Binder reads the value every frame. All polled binders are run from one shared update, so binders in Subscribe mode cost nothing per frame
 - Use when a **Tween** or **Driver** is silently pushing values each frame
 - Pairs with driver **Silent Updates** for efficiency
 

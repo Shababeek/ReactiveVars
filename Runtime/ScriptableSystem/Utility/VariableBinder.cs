@@ -11,7 +11,7 @@ namespace Shababeek.ReactiveVars
     {
         [Tooltip("Reacts to variable change events via subscription.")]
         Subscribe,
-        [Tooltip("Polls the variable value every frame in Update.")]
+        [Tooltip("Reads the variable value every frame.")]
         Poll
     }
 
@@ -21,7 +21,7 @@ namespace Shababeek.ReactiveVars
     /// Subscription handling is isolated here so child classes stay simple.
     /// </summary>
     /// <typeparam name="T">The ScriptableVariable type this binder works with.</typeparam>
-    public abstract class VariableBinder<T> : MonoBehaviour where T : ScriptableVariable
+    public abstract class VariableBinder<T> : MonoBehaviour, IPolledBinder where T : ScriptableVariable
     {
         [Tooltip("Subscribe reacts to change events. Poll reads the value every frame.")]
         [SerializeField] private BinderUpdateMode updateMode = BinderUpdateMode.Subscribe;
@@ -47,6 +47,7 @@ namespace Shababeek.ReactiveVars
             }
             Bind();
 
+            if (updateMode == BinderUpdateMode.Poll) BinderPoller.Register(this);
             if (updateMode == BinderUpdateMode.Subscribe)
             {
                 Variable.OnRaised
@@ -58,12 +59,12 @@ namespace Shababeek.ReactiveVars
         protected virtual void OnDisable()
         {
             _disposable?.Dispose();
+            BinderPoller.Unregister(this);
         }
 
-        private void Update()
+        void IPolledBinder.Poll()
         {
-            if (updateMode == BinderUpdateMode.Poll && Variable != null)
-                OnVariableChanged();
+            if (Variable != null) OnVariableChanged();
         }
     }
 
@@ -72,7 +73,7 @@ namespace Shababeek.ReactiveVars
     /// Handles disposable lifecycle, recursion guards, and bidirectional subscription.
     /// </summary>
     /// <typeparam name="T">The ScriptableVariable type this binder works with.</typeparam>
-    public abstract class TwoWayVariableBinder<T> : MonoBehaviour where T : ScriptableVariable
+    public abstract class TwoWayVariableBinder<T> : MonoBehaviour, IPolledBinder where T : ScriptableVariable
     {
         [Tooltip("Subscribe reacts to change events. Poll reads the value every frame.")]
         [SerializeField] private BinderUpdateMode updateMode = BinderUpdateMode.Subscribe;
@@ -125,6 +126,7 @@ namespace Shababeek.ReactiveVars
 
             GuardedUpdate(UpdateUIFromVariable);
 
+            if (updateMode == BinderUpdateMode.Poll) BinderPoller.Register(this);
             if (updateMode == BinderUpdateMode.Subscribe)
             {
                 Variable.OnRaised
@@ -138,12 +140,12 @@ namespace Shababeek.ReactiveVars
         protected virtual void OnDisable()
         {
             _disposable?.Dispose();
+            BinderPoller.Unregister(this);
         }
 
-        private void Update()
+        void IPolledBinder.Poll()
         {
-            if (updateMode == BinderUpdateMode.Poll && Variable != null)
-                GuardedUpdate(UpdateUIFromVariable);
+            if (Variable != null) GuardedUpdate(UpdateUIFromVariable);
         }
     }
 
@@ -151,7 +153,7 @@ namespace Shababeek.ReactiveVars
     /// Base class for binders that observe two ScriptableVariables.
     /// Either variable may be null — only non-null variables are subscribed to.
     /// </summary>
-    public abstract class VariableBinder<T1, T2> : MonoBehaviour
+    public abstract class VariableBinder<T1, T2> : MonoBehaviour, IPolledBinder
         where T1 : ScriptableVariable
         where T2 : ScriptableVariable
     {
@@ -187,6 +189,7 @@ namespace Shababeek.ReactiveVars
 
             Bind();
 
+            if (updateMode == BinderUpdateMode.Poll) BinderPoller.Register(this);
             if (updateMode == BinderUpdateMode.Subscribe)
             {
                 if (Variable1 != null)
@@ -200,11 +203,11 @@ namespace Shababeek.ReactiveVars
         protected virtual void OnDisable()
         {
             _disposable?.Dispose();
+            BinderPoller.Unregister(this);
         }
 
-        private void Update()
+        void IPolledBinder.Poll()
         {
-            if (updateMode != BinderUpdateMode.Poll) return;
             if (Variable1 != null) OnVariable1Changed();
             if (Variable2 != null) OnVariable2Changed();
         }
@@ -214,7 +217,7 @@ namespace Shababeek.ReactiveVars
     /// Base class for binders that observe three ScriptableVariables.
     /// Any variable may be null — only non-null variables are subscribed to.
     /// </summary>
-    public abstract class VariableBinder<T1, T2, T3> : MonoBehaviour
+    public abstract class VariableBinder<T1, T2, T3> : MonoBehaviour, IPolledBinder
         where T1 : ScriptableVariable
         where T2 : ScriptableVariable
         where T3 : ScriptableVariable
@@ -257,6 +260,7 @@ namespace Shababeek.ReactiveVars
 
             Bind();
 
+            if (updateMode == BinderUpdateMode.Poll) BinderPoller.Register(this);
             if (updateMode == BinderUpdateMode.Subscribe)
             {
                 if (Variable1 != null)
@@ -273,11 +277,11 @@ namespace Shababeek.ReactiveVars
         protected virtual void OnDisable()
         {
             _disposable?.Dispose();
+            BinderPoller.Unregister(this);
         }
 
-        private void Update()
+        void IPolledBinder.Poll()
         {
-            if (updateMode != BinderUpdateMode.Poll) return;
             if (Variable1 != null) OnVariable1Changed();
             if (Variable2 != null) OnVariable2Changed();
             if (Variable3 != null) OnVariable3Changed();

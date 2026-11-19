@@ -39,14 +39,8 @@ namespace Shababeek.ReactiveVars
         /// </remarks>
         public IObservable<T> OnRaisedData => _onRaised;
 
-        /// <summary>
-        /// Gets the default value for this event type.
-        /// </summary>
-        /// <remarks>
-        /// This abstract property must be implemented by derived classes to provide
-        /// a sensible default value when raising the event without data.
-        /// </remarks>
-        protected abstract T DefaultValue { get; }
+        /// <summary>Not used by the package. Kept, with a default, so existing subclasses that override it still compile.</summary>
+        protected virtual T DefaultValue => default;
         
 
         
