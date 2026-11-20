@@ -8,21 +8,30 @@ namespace Shababeek.ReactiveVars
     [AddComponentMenu("ReactiveVars/Binders/Transform Follower Binder")]
     public class TransformFollowerBinder : VariableBinder<TransformVariable>
     {
+        [Tooltip("Variable holding the transform to follow.")]
         [SerializeField] private TransformVariable variable;
 
         [Header("Follow Options")]
+        [Tooltip("Copy the target position.")]
         [SerializeField] private bool followPosition = true;
+        [Tooltip("Copy the target rotation.")]
         [SerializeField] private bool followRotation = false;
+        [Tooltip("Copy the target scale.")]
         [SerializeField] private bool followScale = false;
+        [Tooltip("Offset added to the target position.")]
         [SerializeField] private Vector3 positionOffset = Vector3.zero;
 
         [Tooltip("Whether the offset is in local space of the target.")]
         [SerializeField] private bool localOffset = true;
 
         [Header("Interpolation")]
+        [Tooltip("Ease toward the new value instead of snapping to it.")]
         [SerializeField] private bool smooth = false;
+        [Tooltip("How fast the position catches up when Smooth is on.")]
         [SerializeField] private float positionSpeed = 10f;
+        [Tooltip("How fast the rotation catches up when Smooth is on.")]
         [SerializeField] private float rotationSpeed = 10f;
+        [Tooltip("How fast the scale catches up when Smooth is on.")]
         [SerializeField] private float scaleSpeed = 10f;
 
         private Transform _target;

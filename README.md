@@ -38,7 +38,7 @@ https://github.com/Shababeek/ReactiveVars.git
 
 **Local folder** — Copy the package into your project’s `Packages` directory.
 
-**Dependencies:** **UniRx** and **TextMeshPro** are declared in `package.json` and resolve with the package. If you copy scripts only, add UniRx: `https://github.com/neuecc/UniRx.git?path=Assets/Plugins/UniRx/Scripts`
+**Dependencies:** only Unity UI (`com.unity.ugui`, which includes TextMeshPro), declared in `package.json`. The observable helpers the package uses are built in under `Shababeek.ReactiveVars.Rx`; UniRx is not required.
 
 **Optional:** [Input System](https://docs.unity3d.com/Packages/com.unity.inputsystem@latest) enables input drivers (`REACTIVE_VARS_INPUT_SYSTEM`). See [CONTRIBUTING.md](CONTRIBUTING.md).
 

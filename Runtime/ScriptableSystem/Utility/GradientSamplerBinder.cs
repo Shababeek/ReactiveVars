@@ -9,6 +9,7 @@ namespace Shababeek.ReactiveVars
     [AddComponentMenu("ReactiveVars/Binders/Gradient Sampler Binder")]
     public class GradientSamplerBinder : NumericalVariableBinder
     {
+        [Tooltip("Int or Float variable that picks the point on the gradient.")]
         [SerializeField] private ScriptableVariable variable;
 
         [Header("Gradient")]
@@ -26,13 +27,19 @@ namespace Shababeek.ReactiveVars
         [SerializeField] private float maxValue = 100f;
 
         [Header("Target")]
+        [Tooltip("Which kind of component receives the sampled color.")]
         [SerializeField] private ColorTarget colorTarget = ColorTarget.Image;
+        [Tooltip("Image to color when Color Target is Image. Uses the one on this object if empty.")]
         [SerializeField] private Image targetImage;
+        [Tooltip("Sprite Renderer to color when Color Target is Sprite Renderer. Uses the one on this object if empty.")]
         [SerializeField] private SpriteRenderer targetSprite;
+        [Tooltip("Renderer whose material is colored when Color Target is Material. Uses the one on this object if empty.")]
         [SerializeField] private Renderer targetRenderer;
 
         [Header("Interpolation")]
+        [Tooltip("Ease toward the new value instead of snapping to it.")]
         [SerializeField] private bool smooth = false;
+        [Tooltip("How fast the value eases toward its target. Higher is faster.")]
         [SerializeField] private float smoothSpeed = 5f;
 
         private Color _targetColor;

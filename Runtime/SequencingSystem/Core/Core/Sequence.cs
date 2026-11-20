@@ -58,6 +58,7 @@ namespace Shababeek.Sequencing
             set => progress = value;
         }
 
+        /// <summary>Completes the current step, which moves the sequence to the next one.</summary>
         public void NextStep() => CurrentStep.CompleteStep();
 
         private void Awake()

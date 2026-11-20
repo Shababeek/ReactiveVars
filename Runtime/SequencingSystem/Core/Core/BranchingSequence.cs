@@ -437,6 +437,7 @@ namespace Shababeek.Sequencing
             return new Vector2(float.NaN, float.NaN);
         }
 
+        /// <summary>Stores where the step sits in the graph editor.</summary>
         public void SetStepPosition(Step step, Vector2 position)
         {
             nodePositions ??= new List<StepNodePosition>();

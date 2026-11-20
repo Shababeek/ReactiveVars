@@ -5,10 +5,13 @@ All notable changes to Reactive Vars are recorded here.
 ## [Unreleased]
 
 ### Added
+- Play Mode tests for the Enable Component, Bool Canvas Group, Bool Toggle, Numerical Fill, Numerical Scale, Slider, Numerical Text, Color Image and Vector3 Position binders and the Transform, Distance and Velocity drivers.
+- Tooltips on the 60 binder fields that had none, and summaries on the public members of `VariableContainer`, `AudioVariable`, `NumericalVariable` and the Rigidbody binders.
 - **Built-in observable layer** in the namespace `Shababeek.ReactiveVars.Rx`: `Subject<T>`, lambda `Subscribe`, `Do`, `Where`, `Select`, `AsUnitObservable`, `Take`, `Merge`, `DistinctUntilChanged`, `ThrottleFirst`, `CompositeDisposable`, `AddTo`, `UnityEvent.AsObservable` and `Unit`. A subscriber that throws is logged and skipped while the others still receive the value. A subscriber whose object was destroyed without disposing its subscription is removed with a warning.
 - **Play Mode Changes** setting on every variable (see Changed).
 
 ### Changed
+- `VariableContainer.ResetAllVariables` calls `ResetToDefault` instead of the obsolete `Reset`.
 - **Variables revert when Play Mode ends.** Each variable has a **Play Mode Changes** setting, **Revert** by default, so play sessions no longer rewrite variable assets. Set it to **Keep** on the few assets whose Play Mode edits should stick. Existing assets get Revert. Transform and GameObject variables always revert.
 - Subscribers left on variables and events are detached when Play Mode ends.
 - `ScriptableVariable<T>.Raise(data)` now sets the value and notifies once. It used to notify twice, first with the old value and then with `data`, and never stored `data`.

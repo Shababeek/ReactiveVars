@@ -9,13 +9,17 @@ namespace Shababeek.ReactiveVars
     [RequireComponent(typeof(AudioSource))]
     public class NumericalAudioBinder : NumericalVariableBinder
     {
+        [Tooltip("Int or Float variable that drives the audio property.")]
         [SerializeField] private ScriptableVariable variable;
 
         [Header("Target Properties")]
+        [Tooltip("Which AudioSource property the variable drives.")]
         [SerializeField] private AudioProperty targetProperty = AudioProperty.Volume;
 
         [Header("Value Mapping")]
+        [Tooltip("Variable value that maps to the minimum output.")]
         [SerializeField] private float minValue = 0f;
+        [Tooltip("Variable value that maps to the maximum output.")]
         [SerializeField] private float maxValue = 1f;
 
         [Tooltip("AudioSource value when variable equals minValue.")]
@@ -25,7 +29,9 @@ namespace Shababeek.ReactiveVars
         [SerializeField] private float maxOutput = 1f;
 
         [Header("Interpolation")]
+        [Tooltip("Ease toward the new value instead of snapping to it.")]
         [SerializeField] private bool smooth = false;
+        [Tooltip("How fast the value eases toward its target. Higher is faster.")]
         [SerializeField] private float smoothSpeed = 10f;
 
         private AudioSource _audioSource;

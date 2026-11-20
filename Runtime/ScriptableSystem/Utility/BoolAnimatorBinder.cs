@@ -9,15 +9,18 @@ namespace Shababeek.ReactiveVars
     [RequireComponent(typeof(Animator))]
     public class BoolAnimatorBinder : VariableBinder<BoolVariable>
     {
+        [Tooltip("Variable written to the Animator parameter.")]
         [SerializeField] private BoolVariable variable;
 
         [Header("Animator Parameter")]
+        [Tooltip("Name of the Animator parameter to drive.")]
         [SerializeField] private string parameterName;
 
         [Tooltip("Use trigger mode instead of bool (fires trigger on true).")]
         [SerializeField] private bool useTriggerMode = false;
 
         [Header("Options")]
+        [Tooltip("Treat true as false and false as true.")]
         [SerializeField] private bool invert = false;
 
         private Animator _animator;

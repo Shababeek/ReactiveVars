@@ -9,6 +9,7 @@ namespace Shababeek.ReactiveVars
     [RequireComponent(typeof(CanvasGroup))]
     public class BoolCanvasGroupBinder : VariableBinder<BoolVariable>
     {
+        [Tooltip("Variable that shows or hides the Canvas Group.")]
         [SerializeField] private BoolVariable variable;
 
         [Header("Visibility")]
@@ -18,16 +19,20 @@ namespace Shababeek.ReactiveVars
         [Tooltip("Alpha when the variable is false.")]
         [SerializeField] private float hiddenAlpha = 0f;
 
+        [Tooltip("Also switch Interactable on the Canvas Group.")]
         [SerializeField] private bool controlInteractable = true;
+        [Tooltip("Also switch Blocks Raycasts on the Canvas Group.")]
         [SerializeField] private bool controlBlocksRaycasts = true;
 
         [Header("Fade")]
+        [Tooltip("Fade the alpha over time instead of switching it at once.")]
         [SerializeField] private bool smoothFade = false;
 
         [Tooltip("Fade speed (alpha per second).")]
         [SerializeField] private float fadeSpeed = 5f;
 
         [Header("Options")]
+        [Tooltip("Treat true as false and false as true.")]
         [SerializeField] private bool invert = false;
 
         private CanvasGroup _canvasGroup;

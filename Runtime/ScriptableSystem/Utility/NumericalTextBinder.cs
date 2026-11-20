@@ -10,12 +10,14 @@ namespace Shababeek.ReactiveVars
     [RequireComponent(typeof(TMP_Text))]
     public class NumericalTextBinder : NumericalVariableBinder
     {
+        [Tooltip("Int or Float variable to display.")]
         [SerializeField] private ScriptableVariable variable;
 
         [Header("Format")]
         [Tooltip("Format string using {0} as placeholder (e.g. 'HP: {0:F0}/100', '{0}%', '${0:F2}').")]
         [SerializeField] private string format = "{0}";
 
+        [Tooltip("Round the value to a whole number before formatting.")]
         [SerializeField] private bool displayAsInt = false;
 
         [Header("Value Mapping")]

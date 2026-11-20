@@ -8,17 +8,22 @@ namespace Shababeek.ReactiveVars
     [AddComponentMenu("ReactiveVars/Binders/Vector3 Position Binder")]
     public class Vector3PositionBinder : VariableBinder<Vector3Variable>
     {
+        [Tooltip("Variable holding the position to apply.")]
         [SerializeField] private Vector3Variable variable;
 
         [Header("Target")]
         [Tooltip("The transform to move. Uses this object's transform if not set.")]
         [SerializeField] private Transform target;
 
+        [Tooltip("Apply to the local position instead of the world position.")]
         [SerializeField] private bool useLocalPosition = false;
 
         [Header("Interpolation")]
+        [Tooltip("Ease toward the new value instead of snapping to it.")]
         [SerializeField] private bool smooth = false;
+        [Tooltip("How fast the value eases toward its target. Higher is faster.")]
         [SerializeField] private float speed = 10f;
+        [Tooltip("How the position eases toward its target when Smooth is on.")]
         [SerializeField] private InterpolationMode interpolationMode = InterpolationMode.Lerp;
 
         private Vector3 _targetPosition;

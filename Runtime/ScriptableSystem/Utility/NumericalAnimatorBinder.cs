@@ -9,10 +9,13 @@ namespace Shababeek.ReactiveVars
     [RequireComponent(typeof(Animator))]
     public class NumericalAnimatorBinder : NumericalVariableBinder
     {
+        [Tooltip("Int or Float variable written to the Animator parameter.")]
         [SerializeField] private ScriptableVariable variable;
 
         [Header("Animator Parameter")]
+        [Tooltip("Name of the Animator parameter to drive.")]
         [SerializeField] private string parameterName;
+        [Tooltip("Write to an integer parameter instead of a float parameter.")]
         [SerializeField] private bool setAsInteger = false;
 
         [Header("Damping")]

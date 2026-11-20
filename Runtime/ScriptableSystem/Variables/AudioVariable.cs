@@ -25,6 +25,7 @@ namespace Shababeek.ReactiveVars
         private Subject<float> _onPitchChanged;
         private Subject<(AudioVariable, Vector3)> _onAudioRaisedWithPosition;
 
+        /// <summary>Emits when the clip should play.</summary>
         public IObservable<AudioVariable> OnAudioRaised
         {
             get
@@ -35,6 +36,7 @@ namespace Shababeek.ReactiveVars
             }
         }
 
+        /// <summary>Emits when playback should stop.</summary>
         public IObservable<AudioVariable> OnAudioStopped
         {
             get
@@ -45,6 +47,7 @@ namespace Shababeek.ReactiveVars
             }
         }
 
+        /// <summary>Emits the new pitch when it changes.</summary>
         public IObservable<float> OnPitchChanged
         {
             get
@@ -55,6 +58,7 @@ namespace Shababeek.ReactiveVars
             }
         }
 
+        /// <summary>Emits when the clip should play at a world position.</summary>
         public IObservable<(AudioVariable audioVariable, Vector3 position)> OnAudioRaisedWithPosition
         {
             get
@@ -85,11 +89,13 @@ namespace Shababeek.ReactiveVars
             _onAudioRaisedWithPosition?.OnNext((this, position));
         }
 
+        /// <summary>Asks players of this clip to stop.</summary>
         public void Stop()
         {
             _onAudioStopped?.OnNext(this);
         }
 
+        /// <summary>Sets the pitch, clamped to -3..3, and notifies players.</summary>
         public void SetPitch(float newPitch)
         {
             pitch = Mathf.Clamp(newPitch, -3f, 3f);

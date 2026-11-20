@@ -123,6 +123,7 @@ namespace Shababeek.ReactiveVars
             Apply();
         }
 
+        /// <summary>Applies the current angular velocity to the Rigidbody.</summary>
         public void Apply()
         {
             Vector3 angularVel = _currentAngularVelocity * multiplier;

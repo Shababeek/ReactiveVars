@@ -52,6 +52,27 @@ This only concerns the editor. A build never writes variables to disk, so every 
 
 **Variable Resetter** is still the tool for restoring values in the middle of a game, for example when a scene unloads.
 
+## Using a variable as its value
+
+A variable converts implicitly to the type it stores, so it can go wherever the value is expected:
+
+```csharp
+public FloatVariable health;
+public FloatVariable maxHealth;
+
+float ratio = health / maxHealth;
+float clamped = Mathf.Clamp(health, 0f, maxHealth);
+if (health <= 0f) Die();
+```
+
+Three things to keep in mind:
+
+- **`==` between two variables compares the assets**, not their values. Write `a.Value == b.Value` to compare values.
+- **A variable that is not assigned throws** when it is used as a value. Check `variable != null` first where it can be empty.
+- **`BoolVariable` is the exception.** `if (boolVariable)` and `!boolVariable` test whether the variable is assigned, as they do for every Unity object. Read `boolVariable.Value` for the stored bool.
+
+Float comparisons are exact; use `Mathf.Approximately(a, b)` where rounding matters.
+
 ## Numerical Variables
 
 `FloatVariable` and `IntVariable` extend `NumericalVariable<T>` and implement the `INumericalVariable` interface. This gives them type-agnostic numeric operations that binders and tweenables can use without knowing the concrete type:

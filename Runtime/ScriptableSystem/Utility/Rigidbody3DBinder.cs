@@ -158,6 +158,7 @@ namespace Shababeek.ReactiveVars
             Apply();
         }
 
+        /// <summary>Applies the current velocity to the Rigidbody.</summary>
         public void Apply()
         {
             if (rb == null) return;
@@ -182,6 +183,7 @@ namespace Shababeek.ReactiveVars
             }
         }
 
+        /// <summary>Sets the velocity to apply, and applies it at once unless the binder is continuous.</summary>
         public void SetVelocity(Vector3 velocity)
         {
             _currentVelocity = velocity;

@@ -20,18 +20,23 @@ namespace Shababeek.ReactiveVars
         public abstract int AsInt { get; }
 
         
+        /// <summary>Sets the value from a float.</summary>
         public abstract void SetFromFloat(float value);
 
         /// <summary>Sets the value from a float without raising any events.</summary>
         public abstract void SetFromFloatWithoutNotify(float value);
 
+        /// <summary>Adds an amount to the value.</summary>
         public abstract void Add(float amount);
 
 
+        /// <summary>Subtracts an amount from the value.</summary>
         public virtual void Subtract(float amount) => Add(-amount);
         
+        /// <summary>Multiplies the value by a factor.</summary>
         public abstract void Multiply(float factor);
         
+        /// <summary>Divides the value. Dividing by zero is ignored with a warning.</summary>
         public virtual void Divide(float divisor)
         {
             if (Mathf.Approximately(divisor, 0f))
@@ -42,6 +47,7 @@ namespace Shababeek.ReactiveVars
             Multiply(1f / divisor);
         }
         
+        /// <summary>Clamps the value between min and max.</summary>
         public abstract void Clamp(float min, float max);
 
         /// <summary>

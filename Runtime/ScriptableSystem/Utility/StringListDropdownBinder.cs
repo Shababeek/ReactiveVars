@@ -11,6 +11,7 @@ namespace Shababeek.ReactiveVars
     [RequireComponent(typeof(TMP_Dropdown))]
     public class StringListDropdownBinder : VariableBinder<StringListVariable>
     {
+        [Tooltip("Variable holding the options shown in the dropdown.")]
         [SerializeField] private StringListVariable variable;
 
         [Header("Options")]

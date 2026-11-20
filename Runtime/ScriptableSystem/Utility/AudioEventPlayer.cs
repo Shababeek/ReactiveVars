@@ -128,6 +128,7 @@ namespace Shababeek.ReactiveVars
             }
         }
 
+        /// <summary>Starts playing this audio variable when it is raised.</summary>
         public void AddAudioVariable(AudioVariable audioVariable)
         {
             if (audioVariable == null || audioVariables.Contains(audioVariable)) return;
@@ -154,6 +155,7 @@ namespace Shababeek.ReactiveVars
             }
         }
 
+        /// <summary>Removes the audio variable from this player.</summary>
         public void RemoveAudioVariable(AudioVariable audioVariable)
         {
             audioVariables.Remove(audioVariable);

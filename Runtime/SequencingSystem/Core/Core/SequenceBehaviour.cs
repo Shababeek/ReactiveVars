@@ -178,6 +178,7 @@ namespace Shababeek.Sequencing
                 .AddTo(this);
         }
 
+        /// <summary>A step and the listeners invoked for it.</summary>
         [Serializable]
         public class StepEventPair
         {

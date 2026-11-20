@@ -8,6 +8,7 @@ namespace Shababeek.ReactiveVars
     [RequireComponent(typeof(TMP_Text))]
     public class TimeTextBinder : NumericalVariableBinder
     {
+        [Tooltip("Int or Float variable holding the time in seconds.")]
         [SerializeField] private ScriptableVariable variable;
 
         [Tooltip("TimeSpan format string.\n{0:m\\:ss} → 3:25\n{0:mm\\:ss} → 03:25\n{0:h\\:mm\\:ss} → 1:03:25")]

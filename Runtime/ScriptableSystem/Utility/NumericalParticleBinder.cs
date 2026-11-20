@@ -9,13 +9,17 @@ namespace Shababeek.ReactiveVars
     [RequireComponent(typeof(ParticleSystem))]
     public class NumericalParticleBinder : NumericalVariableBinder
     {
+        [Tooltip("Int or Float variable that drives the particle property.")]
         [SerializeField] private ScriptableVariable variable;
 
         [Header("Target Property")]
+        [Tooltip("Which Particle System property the variable drives.")]
         [SerializeField] private ParticleProperty targetProperty = ParticleProperty.EmissionRate;
 
         [Header("Value Mapping")]
+        [Tooltip("Variable value that maps to the minimum output.")]
         [SerializeField] private float minValue = 0f;
+        [Tooltip("Variable value that maps to the maximum output.")]
         [SerializeField] private float maxValue = 1f;
 
         [Tooltip("Particle property value when variable equals minValue.")]

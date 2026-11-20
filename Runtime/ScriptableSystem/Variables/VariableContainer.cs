@@ -18,7 +18,9 @@ namespace Shababeek.ReactiveVars
         [Tooltip("List of GameEvents stored in this container.")]
         [SerializeField] private List<GameEvent> events = new();
 
+        /// <summary>The variables in this container.</summary>
         public IReadOnlyList<ScriptableVariable> Variables => variables;
+        /// <summary>The events in this container.</summary>
         public IReadOnlyList<GameEvent> Events => events;
         public int VariableCount => variables.Count;
         public int EventCount => events.Count;
@@ -26,32 +28,38 @@ namespace Shababeek.ReactiveVars
         public ScriptableVariable GetVariable(int index) => variables[index];
         public GameEvent GetEvent(int index) => events[index];
 
+        /// <summary>Finds a variable by asset name and type. Returns null if there is none.</summary>
         public T GetVariable<T>(string variableName) where T : ScriptableVariable
         {
             return variables.FirstOrDefault(v => v != null && v.name == variableName) as T;
         }
 
+        /// <summary>Finds a variable by asset name. Returns null if there is none.</summary>
         public ScriptableVariable GetVariable(string variableName)
         {
             return variables.FirstOrDefault(v => v != null && v.name == variableName);
         }
 
+        /// <summary>Finds an event by asset name and type. Returns null if there is none.</summary>
         public T GetEvent<T>(string eventName) where T : GameEvent
         {
             return events.FirstOrDefault(e => e != null && e.name == eventName) as T;
         }
 
+        /// <summary>Finds an event by asset name. Returns null if there is none.</summary>
         public GameEvent GetEvent(string eventName)
         {
             return events.FirstOrDefault(e => e != null && e.name == eventName);
         }
 
+        /// <summary>Finds a variable by asset name and type.</summary>
         public bool TryGetVariable<T>(string variableName, out T variable) where T : ScriptableVariable
         {
             variable = GetVariable<T>(variableName);
             return variable != null;
         }
 
+        /// <summary>Finds an event by asset name and type.</summary>
         public bool TryGetEvent<T>(string eventName, out T gameEvent) where T : GameEvent
         {
             gameEvent = GetEvent<T>(eventName);
@@ -68,16 +76,19 @@ namespace Shababeek.ReactiveVars
             return events.Any(e => e != null && e.name == eventName);
         }
 
+        /// <summary>All variables of the given type.</summary>
         public IEnumerable<T> GetAllVariables<T>() where T : ScriptableVariable
         {
             return variables.OfType<T>();
         }
 
+        /// <summary>All events of the given type.</summary>
         public IEnumerable<T> GetAllEvents<T>() where T : GameEvent
         {
             return events.OfType<T>();
         }
 
+        /// <summary>All Int and Float variables.</summary>
         public IEnumerable<INumericalVariable> GetAllNumerical()
         {
             return variables.OfType<INumericalVariable>();
@@ -93,16 +104,18 @@ namespace Shababeek.ReactiveVars
             return events.Where(e => e != null).Select(e => e.name);
         }
 
+        /// <summary>Resets every variable to its type default.</summary>
         public void ResetAllVariables()
         {
             foreach (var variable in variables)
             {
                 if (variable == null) continue;
-                var resetMethod = variable.GetType().GetMethod("Reset", Type.EmptyTypes);
+                var resetMethod = variable.GetType().GetMethod("ResetToDefault", Type.EmptyTypes);
                 resetMethod?.Invoke(variable, null);
             }
         }
 
+        /// <summary>Raises every variable so subscribers receive the current values.</summary>
         public void RaiseAllVariables()
         {
             foreach (var variable in variables)
@@ -111,6 +124,7 @@ namespace Shababeek.ReactiveVars
             }
         }
 
+        /// <summary>Raises every event in the container.</summary>
         public void RaiseAllEvents()
         {
             foreach (var evt in events)
@@ -508,6 +522,7 @@ namespace Shababeek.ReactiveVars
             return evt;
         }
 
+        /// <summary>Removes entries whose asset was deleted.</summary>
         public void EditorCleanupNulls()
         {
             var removedVars = variables.RemoveAll(v => v == null);

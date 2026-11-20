@@ -11,13 +11,17 @@ namespace Shababeek.ReactiveVars
     [RequireComponent(typeof(NavMeshAgent))]
     public class NumericalNavMeshBinder : NumericalVariableBinder
     {
+        [Tooltip("Int or Float variable that drives the agent property.")]
         [SerializeField] private ScriptableVariable variable;
 
         [Header("Target Property")]
+        [Tooltip("Which NavMeshAgent property the variable drives.")]
         [SerializeField] private NavMeshProperty targetProperty = NavMeshProperty.Speed;
 
         [Header("Value Mapping")]
+        [Tooltip("Variable value that maps to the minimum output.")]
         [SerializeField] private float minValue = 0f;
+        [Tooltip("Variable value that maps to the maximum output.")]
         [SerializeField] private float maxValue = 1f;
 
         [Tooltip("Agent property value when variable equals minValue.")]

@@ -11,9 +11,11 @@ namespace Shababeek.ReactiveVars
     [RequireComponent(typeof(Slider))]
     public class SliderBinder : MonoBehaviour
     {
+        [Tooltip("Int or Float variable linked to the slider.")]
         [SerializeField] private ScriptableVariable variable;
 
         [Header("Binding Mode")]
+        [Tooltip("Direction of the link between the slider and the variable.")]
         [SerializeField] private BindingMode bindingMode = BindingMode.TwoWay;
 
         [Header("Value Mapping")]
@@ -27,6 +29,7 @@ namespace Shababeek.ReactiveVars
         [SerializeField] private float maxVariableValue = 100f;
 
         [Header("Options")]
+        [Tooltip("Round the slider value to a whole number before writing it to the variable.")]
         [SerializeField] private bool roundToInt = false;
 
         private Slider _slider;
