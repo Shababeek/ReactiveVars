@@ -29,7 +29,7 @@ Canvas
 
 1. Select **HealthLabel** → **Add Component** → **NumericalTextBinder**.
 2. **Variable** → drag `PlayerHealth`.
-3. **Format String** → `Health: {0:F0}`.
+3. **Format** → `Health: {0:F0}`.
 
 **Test:** Edit **Value** on the asset in Play mode — text should follow.
 
@@ -55,7 +55,7 @@ Canvas
 1. **Add Component** → **NumericalFillBinder**.
 2. **Variable** → `PlayerHealth`.
 3. **Max Value** → `100`.
-4. **Inverse** → off (high health = more fill).
+4. **Invert Fill** → off (high health = more fill).
 
 ---
 

@@ -181,7 +181,7 @@ Full catalog: [Binders.md](Binders.md).
 
 **UI (two-way):** SliderBinder, InputFieldBinder, DropdownBinder, StringListDropdownBinder, ScrollRectBinder.
 
-**Visual:** SpriteRendererBinder, SpriteRendererFlipBinder, LineRendererWidthBinder.
+**Visual:** SpriteRendererBinder, SpriteRendererFlipBinder.
 
 **Light & camera:** LightBinder, CameraBinder.
 

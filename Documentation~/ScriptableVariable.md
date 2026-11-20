@@ -16,7 +16,9 @@ Use a ScriptableVariable whenever two or more objects need to share a piece of d
 
 Right-click in the Project window: **Create > Shababeek > ReactiveVars > Variables** and pick a type (FloatVariable, IntVariable, BoolVariable, etc.). Give it a descriptive name like `PlayerHealth` or `CurrentScore`. You can also type the asset class name in the **Create** search box. A few legacy types appear under **Create > ReactiveVars > …** only — see [Glossary](Glossary.md).
 
-*Optional: add screenshots under `Documentation~/images/` and link them here for your fork.*
+<img src="images/variable-inspector.png" width="378" alt="Inspector of a FloatVariable named PlayerHealth">
+
+*A FloatVariable in the Inspector.*
 
 ## API
 

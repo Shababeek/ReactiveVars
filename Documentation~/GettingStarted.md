@@ -138,6 +138,10 @@ An **Event** is a one-time signal with no permanent state. Use it when you care 
 - Drag the event asset in
 - Wire up UnityEvents to respond
 
+<img src="images/event-listener.png" width="400" alt="Game Event Listener component">
+
+*Game Event Listener with one event. Select the row to edit its UnityEvents.*
+
 ---
 
 ## Using Variables in the Inspector (No Code)
@@ -168,12 +172,16 @@ Right-click in Project > Create > Shababeek > ReactiveVars > Variables
 
 When you select a variable asset in the Project, the Inspector shows:
 
+<img src="images/variable-inspector.png" width="378" alt="Inspector of a FloatVariable named PlayerHealth">
+
+*A FloatVariable in the Inspector.*
+
 | Field | What It Does |
 |-------|--------------|
+| **On Raised** | UnityEvents invoked every time the variable changes. |
+| **Play Mode Changes** | **Revert** (default) restores the value when Play Mode ends. **Keep** leaves whatever the play session wrote. |
 | **Value** | The current stored value. Edit here to change it. |
-| **Debug Name** | (Optional) A name for debugging purposes. |
-
-That's it! Variables are intentionally simple.
+| **Scene References** | Lists the objects in the open scenes that use this variable. Click **Refresh** to scan. |
 
 ---
 
@@ -193,8 +201,12 @@ Scene setup:
 1. Select `HealthText`
 2. Add component: **NumericalTextBinder**
 3. Drag your `PlayerHealth` variable into the **Variable** field
-4. In the **Format String** field, type: `Health: {0:F1}` (displays as "Health: 75.5")
-5. Set **Update Mode** to **Subscribe** (default)
+4. In the **Format** field, type: `Health: {0:F1}` (displays as "Health: 75.5")
+5. Leave **Update Mode** on **Subscribe** (default)
+
+<img src="images/binder-numerical-text.png" width="400" alt="Numerical Text Binder component">
+
+*Numerical Text Binder bound to PlayerHealth.*
 
 Now the text will automatically update whenever `PlayerHealth` changes.
 
@@ -211,7 +223,11 @@ Scene setup:
 2. Add component: **NumericalFillBinder**
 3. Drag your `PlayerHealth` variable into the **Variable** field
 4. Set **Max Value** to `100` (the full health)
-5. Set **Inverse** to `Off` (fill grows as health increases)
+5. Leave **Invert Fill** off (fill grows as health increases)
+
+<img src="images/binder-numerical-fill.png" width="400" alt="Numerical Fill Binder component">
+
+*Numerical Fill Binder mapping 0 to 100 onto the image fill.*
 
 The image fill will now represent health as a percentage (0 = empty, 1 = full).
 
@@ -241,10 +257,14 @@ Scene setup:
 1. Select `GameManager`
 2. Add component: **TimerDriver**
 3. Drag a **FloatVariable** (e.g., `RoundTimer`) into the **Variable** field
-4. Set **Start Value** to `60` (start at 60 seconds)
-5. Set **Count Direction** to **Down** (count toward zero)
+4. Set **Mode** to **Count Down** (count toward zero)
+5. Set **Duration** to `60` (start at 60 seconds)
 6. Check **Auto Start** (begins immediately)
-7. Set **Loop** to **Off** (stops at zero)
+7. Leave **Loop** off (stops at zero)
+
+<img src="images/driver-timer.png" width="400" alt="Timer Driver component">
+
+*Timer Driver counting down from 60. On Completed and Is Running Variable are optional.*
 
 Create a TextMeshPro UI element with a **NumericalTextBinder** pointing to the same `RoundTimer` variable, format it as `Time: {0:F1}`, and you have a working countdown timer with **zero code**.
 

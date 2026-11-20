@@ -26,6 +26,10 @@ A **VariableContainer** is a ScriptableObject that holds multiple ScriptableVari
 3. Name it (e.g., `PlayerStats`, `GameSettings`)
 4. Open it in the Inspector
 
+<img src="images/variable-container.png" width="400" alt="Variable Container inspector">
+
+*A container with three variables and one event.*
+
 ### Adding Variables
 
 In the Inspector:
