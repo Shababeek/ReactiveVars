@@ -3,7 +3,7 @@ using System;
 namespace Shababeek.ReactiveVars.Rx
 {
     /// <summary>Ready-made event streams.</summary>
-    public static class Observable
+    public static partial class Observable
     {
         /// <summary>A stream that never sends a value and ends immediately.</summary>
         public static IObservable<T> Empty<T>() => EmptyObservable<T>.Instance;
