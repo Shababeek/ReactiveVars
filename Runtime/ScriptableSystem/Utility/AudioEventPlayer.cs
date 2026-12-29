@@ -99,7 +99,7 @@ namespace Shababeek.ReactiveVars
             }
             else
             {
-                _audioSource.PlayOneShot(audioVariable.Clip, audioVariable.Volume);
+                _audioSource.PlayOneShotTracked(audioVariable.Clip, audioVariable.Volume);
             }
         }
 

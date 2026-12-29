@@ -27,7 +27,7 @@ namespace Shababeek.ReactiveVars
         {
             if (Value != null && audioSource != null)
             {
-                audioSource.PlayOneShot(Value);
+                audioSource.PlayOneShotTracked(Value);
             }
         }
 
@@ -38,7 +38,7 @@ namespace Shababeek.ReactiveVars
         {
             if (Value != null && audioSource != null)
             {
-                audioSource.PlayOneShot(Value, volumeScale);
+                audioSource.PlayOneShotTracked(Value, volumeScale);
             }
         }
 
