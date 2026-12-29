@@ -5,6 +5,9 @@ All notable changes to Reactive Vars are recorded here.
 ## [Unreleased]
 
 ### Added
+- **Comparison Driver**: compares a number with a threshold and writes a `BoolVariable` (health below 20 sets `IsLowHealth`).
+- **Computed Number Driver**: combines two numbers (add, subtract, multiply, divide, percent, min, max, average) into an Int or Float variable.
+- **Bool Logic Driver**: combines several `BoolVariable`s with All, Any, None or Exactly One.
 - Play Mode tests for the Enable Component, Bool Canvas Group, Bool Toggle, Numerical Fill, Numerical Scale, Slider, Numerical Text, Color Image and Vector3 Position binders and the Transform, Distance and Velocity drivers.
 - Tooltips on the 60 binder fields that had none, and summaries on the public members of `VariableContainer`, `AudioVariable`, `NumericalVariable` and the Rigidbody binders.
 - **Built-in observable layer** in the namespace `Shababeek.ReactiveVars.Rx`: `Subject<T>`, lambda `Subscribe`, `Do`, `Where`, `Select`, `AsUnitObservable`, `Take`, `Merge`, `DistinctUntilChanged`, `ThrottleFirst`, `CompositeDisposable`, `AddTo`, `UnityEvent.AsObservable` and `Unit`. A subscriber that throws is logged and skipped while the others still receive the value. A subscriber whose object was destroyed without disposing its subscription is removed with a warning.
@@ -18,6 +21,7 @@ All notable changes to Reactive Vars are recorded here.
 - `Init(value)` and `Reset(value)` are obsolete in favour of `SetValueWithoutNotify`; `Reset()` is obsolete in favour of `ResetToDefault()`.
 - Variable types with their own `OnEnable` must now override the base method and call it.
 - **Variables convert implicitly to their value type**, so `floatVariable + 1f`, `Mathf.Lerp(a, floatVariable, t)` and `string s = textVariable` work without per-type operators.
+- Because of the implicit conversion, passing a typed variable to a method that has one overload for the value type and another for `ScriptableVariable` or `Object` is ambiguous; cast the argument. `NumericalReference` gained `FloatVariable` and `IntVariable` constructors for this reason.
 - `if (boolVariable)` still means "is assigned", like any Unity object, and so does converting a `BoolVariable` to `bool`. Read `.Value` for the stored bool.
 - Binders set to **Poll** are now run from one shared update. Binders in **Subscribe** mode no longer have a per-frame update of their own.
 

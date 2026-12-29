@@ -139,6 +139,12 @@ namespace Shababeek.ReactiveVars
             this.variable = variable;
         }
 
+        /// <summary>Creates a reference pointing to a FloatVariable.</summary>
+        public NumericalReference(FloatVariable variable) : this((ScriptableVariable)variable) { }
+
+        /// <summary>Creates a reference pointing to an IntVariable.</summary>
+        public NumericalReference(IntVariable variable) : this((ScriptableVariable)variable) { }
+
         private float GetNumericValue()
         {
             if (variable == null) return 0f;

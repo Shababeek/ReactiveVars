@@ -73,6 +73,10 @@ Press Play. Every time you press **Space**, the health decreases and the UI text
 
 Open **Shababeek > ReactiveVars > Reactive Vars Window** to see variables (and events) in one place: search, filter by type, and optionally limit to assets referenced in the current scene (**Scene Refs Only**). During **Play mode**, you can change many values directly in the window—useful for tuning UI and gameplay without hunting each asset in the Project window.
 
+<img src="images/reactive-vars-window.png" width="600" alt="Reactive Vars window listing variables grouped by container">
+
+*The Reactive Vars window. Values can be edited inline in Play Mode.*
+
 ---
 
 ## Core Concepts

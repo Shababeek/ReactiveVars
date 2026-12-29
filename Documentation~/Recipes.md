@@ -177,6 +177,32 @@ Your gameplay systems call `variableContainer.Save()` / `Load()` or `SaveToFile(
 
 ---
 
+## 8. Derived values without code
+
+**Goal:** Show health as a percentage, flash a warning when it is low, and unlock a door only when two conditions hold. No scripts.
+
+**Health percentage.** On any GameObject add **Computed Number Driver**: **Variable** = `HealthPercent`, **A** = `PlayerHealth`, **Operation** = **Percent**, **B** = `MaxHealth`. `HealthPercent` now follows both inputs.
+
+<img src="images/driver-computed-number.png" width="400" alt="Computed Number Driver component">
+
+*Computed Number Driver writing health as a percentage of max health.*
+
+**Low health flag.** Add **Comparison Driver**: **Variable** = `IsLowHealth`, **Source** = `PlayerHealth`, **Comparison** = **Less Than**, **Threshold** = `20`. Bind `IsLowHealth` with any bool binder (for example **Bool Canvas Group Binder** on a warning overlay).
+
+<img src="images/driver-comparison.png" width="400" alt="Comparison Driver component">
+
+*Comparison Driver setting IsLowHealth when health drops below 20.*
+
+**Two conditions.** Add **Bool Logic Driver**: **Variable** = `CanOpenDoor`, **Operation** = **All**, **Inputs** = `IsDoorUnlocked`, `IsPowerOn`.
+
+<img src="images/driver-bool-logic.png" width="400" alt="Bool Logic Driver component">
+
+*Bool Logic Driver: the door can open only when both inputs are true.*
+
+All three recompute when an input raises, and write their output only when the result changes. If an input is written with **Silent Updates**, turn on **Every Frame** on the driver.
+
+---
+
 ## Next steps
 
 - Full binder list: [Binders.md](Binders.md)

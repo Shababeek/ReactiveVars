@@ -200,10 +200,12 @@ Full catalog: [Binders.md](Binders.md).
 | **TriggerDriver**            | Physics trigger enter/exit → BoolVariable, GameObjectVariable               |
 | **DistanceDriver**           | Distance between transforms → FloatVariable                                 |
 | **TimerDriver**              | Count up/down timer → FloatVariable                                         |
-| **RaycastDriver**            | Physics raycast hit/distance → BoolVariable, FloatVariable, Vector3Variable |
 | **VelocityDriver**           | Rigidbody velocity magnitude → Vector3Variable, FloatVariable               |
 | **AnimatorStateDriver**      | Animator parameter value → FloatVariable, IntVariable, BoolVariable         |
 | **CooldownDriver**           | Timed cooldown state → BoolVariable, FloatVariable                          |
+| **ComparisonDriver**         | Number compared with a threshold → BoolVariable                             |
+| **ComputedNumberDriver**     | Two numbers combined (add, divide, percent, min, max...) → Int/FloatVariable |
+| **BoolLogicDriver**          | Several BoolVariables combined (All, Any, None, Exactly One) → BoolVariable |
 
 
 Input System drivers require the [Input System package](https://docs.unity3d.com/Packages/com.unity.inputsystem@latest) in the project.
