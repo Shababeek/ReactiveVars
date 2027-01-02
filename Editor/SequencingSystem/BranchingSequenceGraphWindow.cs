@@ -1,4 +1,3 @@
-using Shababeek.ReactiveVars;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -291,10 +290,7 @@ namespace Shababeek.Sequencing.Editors
             }
 
             // Step name
-            var displayName = _selectedStep.name;
-            var underscoreIndex = displayName.IndexOf('_');
-            if (underscoreIndex >= 0 && underscoreIndex < displayName.Length - 1)
-                displayName = displayName.Substring(underscoreIndex + 1);
+            var displayName = StepNames.Short(_selectedStep);
 
             // Entry badge
             bool isEntry = _selectedStep == sequence.EntryStep;
@@ -349,13 +345,7 @@ namespace Shababeek.Sequencing.Editors
                     var t = group.transitions[i];
                     if (t == null) continue;
 
-                    string label = t.GetDisplayLabel();
-                    string target = t.targetStep != null ? t.targetStep.name : "(End Sequence)";
-
-                    EditorGUILayout.BeginHorizontal("helpBox");
-                    EditorGUILayout.LabelField($"{label}", EditorStyles.miniLabel);
-                    EditorGUILayout.LabelField($"\u2192 {target}", EditorStyles.miniLabel);
-                    EditorGUILayout.EndHorizontal();
+                    EditorGUILayout.LabelField(TransitionGUI.Describe(t), EditorStyles.miniLabel);
                 }
             }
 
@@ -386,56 +376,7 @@ namespace Shababeek.Sequencing.Editors
 
             EditorGUILayout.Space(4);
 
-            // Label
-            EditorGUI.BeginChangeCheck();
-            var newLabel = EditorGUILayout.TextField("Label", t.label);
-            if (EditorGUI.EndChangeCheck())
-            {
-                Undo.RecordObject(sequence, "Change Transition Label");
-                t.label = newLabel;
-                MarkDirtyAndUpdateEdge(t);
-            }
-
-            EditorGUILayout.Space(8);
-
-            // --- Condition section ---
-            EditorGUILayout.LabelField("Condition", EditorStyles.boldLabel);
-
-            EditorGUI.BeginChangeCheck();
-            var newVar = (ScriptableVariable)EditorGUILayout.ObjectField("Variable",
-                t.condition.Variable, typeof(ScriptableVariable), false);
-            if (EditorGUI.EndChangeCheck())
-            {
-                Undo.RecordObject(sequence, "Change Condition Variable");
-                BranchConditionHelper.SetVariable(t.condition, newVar);
-                MarkDirtyAndUpdateEdge(t);
-            }
-
-            if (newVar == null)
-            {
-                EditorGUILayout.LabelField("  (Unconditional \u2014 always taken)", EditorStyles.miniLabel);
-            }
-            else
-            {
-                DrawConditionValueFields(t.condition, newVar);
-            }
-
-            EditorGUILayout.Space(8);
-
-            // --- Target section ---
-            EditorGUILayout.LabelField("Target", EditorStyles.boldLabel);
-            DrawTargetStepPopup(t);
-
-            // Event
-            EditorGUI.BeginChangeCheck();
-            var newEvent = (GameEvent)EditorGUILayout.ObjectField("Event",
-                t.transitionEvent, typeof(GameEvent), false);
-            if (EditorGUI.EndChangeCheck())
-            {
-                Undo.RecordObject(sequence, "Change Transition Event");
-                t.transitionEvent = newEvent;
-                MarkDirtyAndUpdateEdge(t);
-            }
+            if (TransitionGUI.Draw(sequence, t)) _graphView?.UpdateEdgeForTransition(t);
 
             // --- Runtime status ---
             if (Application.isPlaying)
@@ -454,123 +395,6 @@ namespace Shababeek.Sequencing.Editors
                     EditorStyles.boldLabel);
                 GUI.color = prevColor;
             }
-        }
-
-        #endregion
-
-        #region Condition Drawing
-
-        private void DrawConditionValueFields(BranchCondition condition, ScriptableVariable variable)
-        {
-            if (variable is BoolVariable) DrawBoolCondition(condition);
-            else if (variable is IntVariable) DrawNumericCondition(condition, false);
-            else if (variable is FloatVariable) DrawNumericCondition(condition, true);
-            else if (variable is TextVariable) DrawStringCondition(condition);
-            else
-                EditorGUILayout.HelpBox($"Variable type '{variable.GetType().Name}' is not supported.",
-                    MessageType.Warning);
-        }
-
-        private void DrawBoolCondition(BranchCondition condition)
-        {
-            EditorGUILayout.BeginHorizontal();
-            EditorGUILayout.PrefixLabel("Condition");
-
-            EditorGUI.BeginChangeCheck();
-            var compOptions = new[] { "Equals", "Not Equals" };
-            int currentComp = condition.Comparison == ComparisonType.NotEquals ? 1 : 0;
-            int newComp = EditorGUILayout.Popup(currentComp, compOptions, GUILayout.Width(90));
-            bool currentBool = BranchConditionHelper.GetBool(condition);
-            bool newBool = EditorGUILayout.Toggle(currentBool);
-
-            if (EditorGUI.EndChangeCheck())
-            {
-                Undo.RecordObject(sequence, "Change Bool Condition");
-                BranchConditionHelper.SetComparison(condition,
-                    newComp == 0 ? ComparisonType.Equals : ComparisonType.NotEquals);
-                BranchConditionHelper.SetBool(condition, newBool);
-                MarkDirtyAndUpdateEdge(_selectedTransition);
-            }
-
-            EditorGUILayout.EndHorizontal();
-        }
-
-        private void DrawNumericCondition(BranchCondition condition, bool isFloat)
-        {
-            EditorGUI.BeginChangeCheck();
-
-            var compNames = new[] { "==", "!=", ">", "<", ">=", "<=" };
-            int currentComp = (int)condition.Comparison;
-            int newComp = EditorGUILayout.Popup("Comparison", currentComp, compNames);
-
-            float newFloatVal = BranchConditionHelper.GetFloat(condition);
-            int newIntVal = BranchConditionHelper.GetInt(condition);
-
-            if (isFloat)
-                newFloatVal = EditorGUILayout.FloatField("Value", newFloatVal);
-            else
-                newIntVal = EditorGUILayout.IntField("Value", newIntVal);
-
-            if (EditorGUI.EndChangeCheck())
-            {
-                Undo.RecordObject(sequence, "Change Numeric Condition");
-                BranchConditionHelper.SetComparison(condition, (ComparisonType)newComp);
-                if (isFloat) BranchConditionHelper.SetFloat(condition, newFloatVal);
-                else BranchConditionHelper.SetInt(condition, newIntVal);
-                MarkDirtyAndUpdateEdge(_selectedTransition);
-            }
-        }
-
-        private void DrawStringCondition(BranchCondition condition)
-        {
-            EditorGUI.BeginChangeCheck();
-
-            var compOptions = new[] { "Equals", "Not Equals" };
-            int currentComp = condition.Comparison == ComparisonType.NotEquals ? 1 : 0;
-            int newComp = EditorGUILayout.Popup("Comparison", currentComp, compOptions);
-            string currentStr = BranchConditionHelper.GetString(condition);
-            string newStr = EditorGUILayout.TextField("Value", currentStr);
-
-            if (EditorGUI.EndChangeCheck())
-            {
-                Undo.RecordObject(sequence, "Change String Condition");
-                BranchConditionHelper.SetComparison(condition,
-                    newComp == 0 ? ComparisonType.Equals : ComparisonType.NotEquals);
-                BranchConditionHelper.SetString(condition, newStr);
-                MarkDirtyAndUpdateEdge(_selectedTransition);
-            }
-        }
-
-        private void DrawTargetStepPopup(StepTransition transition)
-        {
-            var steps = sequence.AllSteps;
-            var names = new string[steps.Count + 1];
-            names[0] = "(None \u2014 End Sequence)";
-            int currentIndex = 0;
-
-            for (int i = 0; i < steps.Count; i++)
-            {
-                var s = steps[i];
-                names[i + 1] = s != null ? s.name : "(null)";
-                if (s == transition.targetStep) currentIndex = i + 1;
-            }
-
-            EditorGUI.BeginChangeCheck();
-            int newIndex = EditorGUILayout.Popup("Target Step", currentIndex, names);
-            if (EditorGUI.EndChangeCheck())
-            {
-                Undo.RecordObject(sequence, "Change Target Step");
-                transition.targetStep = newIndex > 0 && newIndex <= steps.Count
-                    ? steps[newIndex - 1]
-                    : null;
-                MarkDirtyAndUpdateEdge(transition);
-            }
-        }
-
-        private void MarkDirtyAndUpdateEdge(StepTransition transition)
-        {
-            EditorUtility.SetDirty(sequence);
-            _graphView?.UpdateEdgeForTransition(transition);
         }
 
         #endregion

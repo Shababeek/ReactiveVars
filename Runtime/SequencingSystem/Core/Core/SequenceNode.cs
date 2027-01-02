@@ -1,4 +1,5 @@
 using System;
+using Shababeek.Diagnostics;
 using Shababeek.ReactiveVars;
 using Shababeek.ReactiveVars.Rx;
 using UnityEngine;
@@ -87,6 +88,7 @@ namespace Shababeek.Sequencing
             // from real progress — which is a distinction none of them can actually make.
             if (IsRestoring) return;
 
+            ActivityMonitor.Report(ActivityKind.Step, this, data.ToString().ToLowerInvariant());
             try
             { 
                 _onRaised.OnNext(data);

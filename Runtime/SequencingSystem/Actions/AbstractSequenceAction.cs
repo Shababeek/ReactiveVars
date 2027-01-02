@@ -36,21 +36,43 @@ namespace Shababeek.Sequencing
         protected bool Started => started;
 
         /// <summary>
-        /// Gets the step associated with this action.
+        /// Gets or sets the step associated with this action. Can be changed while the action is enabled.
         /// </summary>
-        public Step Step => step;
+        public Step Step
+        {
+            get => step;
+            set
+            {
+                if (step == value) return;
+                bool listening = _disposable != null;
+                if (listening) StopListening();
+                step = value;
+                if (listening) StartListening();
+            }
+        }
 
-        private void OnEnable()
+        /// <summary>Starts listening to the step. An override must call the base.</summary>
+        protected virtual void OnEnable()
+        {
+            StartListening();
+            if (!step) Debug.LogWarning($"{GetType().Name} on '{name}' has no step assigned, so it does nothing.", this);
+        }
+
+        /// <summary>Stops listening to the step. An override must call the base.</summary>
+        protected virtual void OnDisable() => StopListening();
+
+        private void StartListening()
         {
             _disposable = new CompositeDisposable();
             started = false;
-            step.OnRaised.Do(ChangeStatus).Subscribe().AddTo(_disposable);
+            if (step) step.OnRaised.Do(ChangeStatus).Subscribe().AddTo(_disposable);
         }
 
-        private void OnDisable()
+        private void StopListening()
         {
             DisposeStepSubscriptions();
             _disposable?.Dispose();
+            _disposable = null;
         }
 
         private void ChangeStatus(SequenceStatus status)
@@ -88,7 +110,7 @@ namespace Shababeek.Sequencing
         /// </summary>
         protected void CompleteStep()
         {
-            Step.CompleteStep();
+            if (step) step.CompleteStep();
         }
 
         /// <summary>

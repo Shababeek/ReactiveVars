@@ -1,123 +1,89 @@
+using Shababeek.Sequencing.Editors;
 using UnityEditor;
 using UnityEngine;
 
 namespace Shababeek.Sequencing
 {
-    /// <summary>
-    /// Custom editor for SequenceBehaviour providing conditional property display and runtime controls.
-    /// </summary>
+    /// <summary>Inspector of the components that run a sequence or a branching sequence.</summary>
     [CustomEditor(typeof(SequenceBehaviour))]
     public class SequenceBehaviourEditor : Editor
     {
-        private SerializedProperty _sequence;
-        private SerializedProperty _startOnAwake;
-        private SerializedProperty _delay;
-        private SerializedProperty _onSequenceStarted;
-        private SerializedProperty _onSequenceCompleted;
-        private SerializedProperty _enableDebugControls;
-        private SerializedProperty _nextStepKey;
-        private SerializedProperty _previousStepKey;
-        private SerializedProperty _enableAnalytics;
-        private SerializedProperty _started;
-
-        private void OnEnable()
-        {
-            _sequence = serializedObject.FindProperty("sequence");
-            _startOnAwake = serializedObject.FindProperty("startOnAwake");
-            _delay = serializedObject.FindProperty("delay");
-            _onSequenceStarted = serializedObject.FindProperty("onSequenceStarted");
-            _onSequenceCompleted = serializedObject.FindProperty("onSequenceCompleted");
-            _enableDebugControls = serializedObject.FindProperty("enableDebugControls");
-            _nextStepKey = serializedObject.FindProperty("nextStepKey");
-            _previousStepKey = serializedObject.FindProperty("previousStepKey");
-            _enableAnalytics = serializedObject.FindProperty("enableAnalytics");
-            _started = serializedObject.FindProperty("started");
-        }
+        public override bool RequiresConstantRepaint() => Application.isPlaying;
 
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
-            var behaviour = (SequenceBehaviour)target;
+            var sequence = serializedObject.FindProperty("sequence");
+            EditorGUILayout.PropertyField(sequence);
+            if (!sequence.objectReferenceValue) EditorGUILayout.HelpBox("Assign a sequence, or nothing runs.", MessageType.Warning);
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("startOnAwake"), new GUIContent("Start By Itself", "Starts when this object is enabled. Otherwise call StartSequence, for example from a Unity event."));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("delay"), new GUIContent("Delay", "Seconds to wait before it starts, however it is started."));
 
-            EditorGUILayout.PropertyField(_sequence);
-            EditorGUILayout.Space(4);
+            EditorGUILayout.Space();
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("onSequenceStarted"));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("onSequenceCompleted"));
 
-            EditorGUILayout.PropertyField(_startOnAwake);
-            if (_startOnAwake.boolValue)
-            {
-                EditorGUI.indentLevel++;
-                EditorGUILayout.PropertyField(_delay);
-                EditorGUI.indentLevel--;
-            }
-
-            EditorGUILayout.Space(4);
-            EditorGUILayout.PropertyField(_onSequenceStarted);
-            EditorGUILayout.PropertyField(_onSequenceCompleted);
-
-            EditorGUILayout.Space(8);
-            EditorGUILayout.PropertyField(_enableDebugControls);
-            if (_enableDebugControls.boolValue)
-            {
-                EditorGUI.indentLevel++;
-                if (_nextStepKey != null && _previousStepKey != null)
-                {
-                    EditorGUILayout.PropertyField(_nextStepKey, new GUIContent("Next Step Key"));
-                    EditorGUILayout.PropertyField(_previousStepKey, new GUIContent("Previous Step Key"));
-                }
-                else
-                {
-                    EditorGUILayout.HelpBox("Debug keys require the Input System package.", MessageType.Info);
-                }
-                EditorGUI.indentLevel--;
-            }
-
-            EditorGUILayout.Space(4);
-            EditorGUILayout.PropertyField(_enableAnalytics);
-
-            EditorGUILayout.Space(8);
-            GUI.enabled = false;
-            EditorGUILayout.PropertyField(_started);
-            GUI.enabled = true;
-
-            if (Application.isPlaying && behaviour.sequence != null)
-            {
-                EditorGUILayout.Space(8);
-                EditorGUILayout.LabelField("Runtime Controls", EditorStyles.boldLabel);
-
-                EditorGUILayout.BeginHorizontal();
-                if (!behaviour.Started)
-                {
-                    if (GUILayout.Button("Start Sequence"))
-                    {
-                        behaviour.StartSequence();
-                    }
-                }
-                else
-                {
-                    if (GUILayout.Button("Skip Step"))
-                    {
-                        behaviour.SkipCurrentStep();
-                    }
-                    if (GUILayout.Button("Previous Step"))
-                    {
-                        behaviour.GoToPreviousStep();
-                    }
-                    if (GUILayout.Button("Restart"))
-                    {
-                        behaviour.RestartSequence();
-                    }
-                }
-                EditorGUILayout.EndHorizontal();
-
-                if (behaviour.Started && behaviour.sequence.CurrentStep != null)
-                {
-                    EditorGUILayout.HelpBox(
-                        $"Current Step: {behaviour.sequence.CurrentStep.name}",
-                        MessageType.Info);
-                }
-            }
-
+            EditorGUILayout.Space();
+            var keys = serializedObject.FindProperty("enableDebugControls");
+            EditorGUILayout.PropertyField(keys, new GUIContent("Debug Keys", "Skip through steps with the keyboard while testing."));
+            if (keys.boolValue) DrawKeys();
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("enableAnalytics"), new GUIContent("Log Duration", "Writes how long the sequence took to the console."));
             serializedObject.ApplyModifiedProperties();
+            if (Application.isPlaying && sequence.objectReferenceValue) DrawControls();
         }
+
+        private void DrawKeys()
+        {
+            EditorGUI.indentLevel++;
+            bool any = false;
+            foreach (string field in new[] { "nextStepKey", "skipStepKey", "previousStepKey" })
+            {
+                var key = serializedObject.FindProperty(field);
+                if (key == null) continue;
+                EditorGUILayout.PropertyField(key);
+                any = true;
+            }
+
+            if (!any) EditorGUILayout.HelpBox("Debug keys need the Input System package.", MessageType.Info);
+            EditorGUI.indentLevel--;
+        }
+
+        private void DrawControls()
+        {
+            EditorGUILayout.Space();
+            var plain = target as SequenceBehaviour;
+            var branching = target as BranchingSequenceBehaviour;
+            bool started = plain ? plain.Started : branching.Started;
+            var step = plain ? plain.sequence.CurrentStep : branching.sequence.CurrentStep;
+            EditorGUILayout.LabelField("Now", started ? step ? StepNames.Short(step) : "Finished" : "Not started", EditorStyles.boldLabel);
+
+            EditorGUILayout.BeginHorizontal();
+            if (!started && GUILayout.Button("Start"))
+            {
+                if (plain) plain.StartSequence();
+                else branching.StartSequence();
+            }
+
+            if (started && plain && GUILayout.Button("Previous Step")) plain.GoToPreviousStep();
+            if (started && GUILayout.Button("Finish Step"))
+            {
+                if (plain) plain.SkipCurrentStep();
+                else branching.SkipCurrentStep();
+            }
+
+            if (started && GUILayout.Button("Restart"))
+            {
+                if (plain) plain.RestartSequence();
+                else branching.RestartSequence();
+            }
+
+            EditorGUILayout.EndHorizontal();
+        }
+    }
+
+    /// <summary>The same Inspector for a branching sequence.</summary>
+    [CustomEditor(typeof(BranchingSequenceBehaviour))]
+    public class BranchingSequenceBehaviourEditor : SequenceBehaviourEditor
+    {
     }
 }

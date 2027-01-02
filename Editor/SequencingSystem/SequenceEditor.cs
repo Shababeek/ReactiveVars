@@ -62,8 +62,9 @@ namespace Shababeek.Sequencing.Editors
             for (var i = 0; i < sequence.Steps.Count; i++)
             {
                 var obj = sequence.Steps[i];
-                var semiIndex = obj.name.IndexOf('_');
-                obj.name = $"{sequence.name}-{i+1}_{obj.name.Substring(semiIndex + 1)}";
+                if (!obj) continue;
+                obj.name = StepNames.Full(sequence, i + 1, StepNames.Short(obj));
+                EditorUtility.SetDirty(obj);
             }
 
             var path = AssetDatabase.GetAssetPath(sequence);
@@ -73,19 +74,24 @@ namespace Shababeek.Sequencing.Editors
 
         private void DrawElementCallback(Rect rect, int index, bool isactive, bool isfocused)
         {
-            if (_stepList.serializedProperty.GetArrayElementAtIndex(index).objectReferenceValue == null) return;
+            if (_stepList.serializedProperty.GetArrayElementAtIndex(index).objectReferenceValue == null)
+            {
+                EditorGUI.LabelField(rect, "Missing step. Use Refresh Steps to remove it.");
+                return;
+            }
+
             var nameRect = rect;
             var objRect = nameRect;
             nameRect.width = rect.width / 3 - 2;
             objRect.width = rect.width * 2f / 3 - 2;
             objRect.x += nameRect.width + 4;
-            var elementName = _stepList.serializedProperty.GetArrayElementAtIndex(index).objectReferenceValue.name;
-            var semiIndex = elementName.IndexOf('_') + 1;
-            elementName = elementName.Substring(semiIndex);
-            var newName = EditorGUI.TextField(nameRect, elementName);
+            var step = (Step)_stepList.serializedProperty.GetArrayElementAtIndex(index).objectReferenceValue;
+            var elementName = StepNames.Short(step);
+            var newName = EditorGUI.DelayedTextField(nameRect, elementName);
             if (newName != elementName)
             {
-                _stepList.serializedProperty.GetArrayElementAtIndex(index).objectReferenceValue.name = $"{sequence.name}-{index}_{newName}";
+                Undo.RecordObject(step, "Rename Step");
+                step.name = StepNames.Full(sequence, index + 1, newName);
                 OnReorderCallback(_stepList);
             }
 
@@ -109,8 +115,9 @@ namespace Shababeek.Sequencing.Editors
             var path = AssetDatabase.GetAssetPath(sequence);
             var step = CreateInstance<Step>();
             var index = list.serializedProperty.arraySize;
-            step.name = $"{sequence.name}-{index}_step";
-            //list.serializedProperty.InsertArrayElementAtIndex(index);
+            string name = "Step";
+            for (int i = 2; sequence.Steps != null && sequence.Steps.Exists(other => other && StepNames.Short(other) == name); i++) name = $"Step {i}";
+            step.name = StepNames.Full(sequence, index + 1, name);
             if (sequence.Steps == null)
             {
                 sequence.Init();
@@ -120,7 +127,6 @@ namespace Shababeek.Sequencing.Editors
             AssetDatabase.AddObjectToAsset(step, $"{path}");
             AssetDatabase.ImportAsset(path);
             serializedObject.ApplyModifiedProperties();
-            //list.serializedProperty.GetArrayElementAtIndex(index).objectReferenceValue = step;
         }
 
         // Removing a step from the list without the list's own remove button (drag-out, undo, a
@@ -185,6 +191,8 @@ namespace Shababeek.Sequencing.Editors
                 }
                 
                 listenerObj.transform.parent = obj.transform;
+                Undo.RegisterCreatedObjectUndo(obj, "Create Sequence In Scene");
+                Selection.activeGameObject = obj;
             }
 
             if (GUILayout.Button(new GUIContent("Refresh Steps",
@@ -209,7 +217,7 @@ namespace Shababeek.Sequencing.Editors
             if (Application.isPlaying)
             {
                 EditorGUILayout.Space(2);
-                var text = sequence.Started ? "Restart Quest" : "Start Quest";
+                var text = sequence.Started ? "Restart" : "Start";
                 GUILayout.BeginHorizontal();
                 if (GUILayout.Button(text)) sequence.Begin();
 
@@ -234,8 +242,7 @@ namespace Shababeek.Sequencing.Editors
                     };
 
                     var style = isCurrent ? EditorStyles.boldLabel : EditorStyles.label;
-                    var semiIndex = step.name.IndexOf('_') + 1;
-                    var displayName = semiIndex > 0 ? step.name.Substring(semiIndex) : step.name;
+                    var displayName = StepNames.Short(step);
 
                     GUI.color = statusColor;
                     EditorGUILayout.LabelField($"  {i + 1}. {displayName}  [{step.StepStatus}]", style);

@@ -27,10 +27,10 @@ namespace Shababeek.Sequencing
         [SerializeField] private float audioDelay = .1f;
 
         [Tooltip("Unity event raised when the step starts.")]
-        [SerializeField] private UnityEvent onStarted;
+        [SerializeField] private UnityEvent onStarted = new();
 
         [Tooltip("Unity event raised when the step completes.")]
-        [SerializeField] private UnityEvent onCompleted;
+        [SerializeField] private UnityEvent onCompleted = new();
 
         [Tooltip("When enabled, overrides the sequence's default pitch with a custom value.")]
         [SerializeField] private bool overridePitch = false;

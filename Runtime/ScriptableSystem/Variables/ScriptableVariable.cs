@@ -1,4 +1,6 @@
 using System;
+using System.Globalization;
+using Shababeek.Diagnostics;
 using Shababeek.ReactiveVars.Rx;
 using UnityEngine;
 
@@ -68,6 +70,7 @@ namespace Shababeek.ReactiveVars
         public void SetValueWithoutNotify(T newValue)
         {
             value = newValue;
+            ActivityMonitor.Report(ActivityKind.Variable, this, "set silently");
         }
 
         /// <summary>Old name of <see cref="SetValueWithoutNotify"/>.</summary>
@@ -116,16 +119,39 @@ namespace Shababeek.ReactiveVars
             return value?.ToString() ?? "null";
         }
 
-        /// <summary>Sets the value from an untyped object and notifies subscribers. Logs an error when the type does not match.</summary>
-       public override void SetValue(object value)
+        /// <summary>
+        /// Sets the value from an untyped object and notifies subscribers. Numbers and numeric text are
+        /// converted to the variable's type. Logs an error when the value cannot be converted.
+        /// </summary>
+        public override void SetValue(object value)
         {
             if (value is T typedValue)
             {
                 Value = typedValue;
             }
+            else if (TryConvert(value, out var converted))
+            {
+                Value = converted;
+            }
             else
             {
-                Debug.LogError($"Cannot set value of type {value?.GetType()} to ScriptableVariable<{typeof(T).Name}>");
+                Debug.LogError($"Cannot set value of type {value?.GetType()} to '{name}', a ScriptableVariable<{typeof(T).Name}>", this);
+            }
+        }
+
+        private static bool TryConvert(object value, out T converted)
+        {
+            converted = default;
+            if (!(value is IConvertible) || value is Enum) return false;
+            if (!typeof(IConvertible).IsAssignableFrom(typeof(T)) || typeof(T).IsEnum) return false;
+            try
+            {
+                converted = (T)Convert.ChangeType(value, typeof(T), CultureInfo.InvariantCulture);
+                return true;
+            }
+            catch (Exception exception) when (exception is FormatException || exception is InvalidCastException || exception is OverflowException)
+            {
+                return false;
             }
         }
 

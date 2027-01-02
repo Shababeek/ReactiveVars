@@ -88,14 +88,14 @@ Select the Sequence asset. In the Inspector, use the **Add Step** button to crea
 | Setting | What It Does |
 |---|---|
 | **Sequence** | The sequence asset to execute |
-| **Start On Awake** | Start automatically when the scene loads |
-| **Delay** | Seconds to wait before starting (even with Start On Awake) |
+| **Start By Itself** | Start when this object is enabled |
+| **Delay** | Seconds to wait before it starts, however it is started |
 | **On Sequence Started** | UnityEvent fired when the whole sequence begins |
 | **On Sequence Completed** | UnityEvent fired when the last step finishes |
-| **Enable Debug Controls** | Lets you press keyboard keys to skip or rewind steps during play mode |
+| **Debug Keys** | Lets you press keyboard keys to skip or rewind steps during play mode |
 | **Next Step Key** | Key to skip forward (default: N) |
 | **Previous Step Key** | Key to go back (default: P) |
-| **Enable Analytics** | Logs how long the sequence took from first step to last |
+| **Log Duration** | Logs how long the sequence took from first step to last |
 
 ### Step 4: Wire Up Step Logic
 
@@ -247,6 +247,32 @@ Starts or waits for another sequence from within a step.
 
 ---
 
+### ConditionAction
+
+Completes the step when a variable matches a value, also when it already does as the step starts.
+
+| Setting | What It Does |
+|---|---|
+| **Step** | The step this action listens to |
+| **Condition** | The variable, the comparison and the value |
+
+**Use Case:** "Continue when the pressure is above 0.8"
+
+---
+
+### GameEventAction
+
+Completes the step when a Game Event is raised while the step runs.
+
+| Setting | What It Does |
+|---|---|
+| **Step** | The step this action listens to |
+| **Game Event** | The event to wait for |
+
+**Use Case:** "Continue when the alarm button is pressed"
+
+---
+
 ### Writing Custom Actions
 
 Extend `AbstractSequenceAction` to create your own completion logic:
@@ -267,7 +293,7 @@ public class MyCustomAction : AbstractSequenceAction
 }
 ```
 
-The base class handles subscribing to the step, managing disposables, and cleanup. You just implement `OnStepStatusChanged` and call `CompleteStep()` when ready.
+The base class handles subscribing to the step, managing disposables, and cleanup. You just implement `OnStepStatusChanged` and call `CompleteStep()` when ready. If your action needs `OnEnable` or `OnDisable`, override them and call the base, or it stops hearing its step.
 
 ---
 
@@ -320,6 +346,7 @@ Utility component for playing additional audio clips during a sequence, separate
 | **Pitch** | Audio pitch multiplier (0.1–2.0) |
 | **Volume** | Audio volume level (0–1) |
 | **Entry Step** | The first step to execute |
+| **Watch Conditions** | Leave a step as soon as one of its conditions becomes true, and not only when the step is completed |
 | **Steps** | All steps in the branching sequence |
 
 ### Transitions
@@ -328,12 +355,10 @@ Each step can have multiple outgoing transitions, evaluated top-to-bottom. The f
 
 | Setting | What It Does |
 |---|---|
-| **Label** | Descriptive name shown in the editor and graph |
-| **Condition Variable** | ReactiveVars variable to evaluate (leave empty for an unconditional/always-true transition) |
-| **Comparison** | Equals, NotEquals, GreaterThan, LessThan, GreaterOrEqual, LessOrEqual |
-| **Target Value** | The value to compare against (type depends on the variable: bool, int, float, or string) |
-| **Target Step** | The step to transition to (leave empty to end the sequence) |
-| **Transition Event** | Optional GameEvent raised when this transition is taken |
+| **Go To** | The step it leads to, or End Sequence |
+| **If** | The variable to check, then the comparison and the value. Leave it empty to always go |
+| **Raise** | Optional event raised when it is taken |
+| **Label** | Optional name shown in the graph |
 
 ### Supported Variable Types
 
@@ -465,7 +490,7 @@ Main Sequence:
 
 **Visual Feedback** — Combine step events with UI feedback (highlights, arrows, particle effects) using the **On Started** and **On Completed** UnityEvents.
 
-**Fallback Completion** — For steps where the player might get stuck, consider adding an `EventAction` with auto-complete as a timeout fallback, or enable **Debug Controls** during development for easy skipping.
+**Fallback Completion** — For steps where the player might get stuck, consider adding an `EventAction` with auto-complete as a timeout fallback, or enable **Debug Keys** during development for easy skipping.
 
 ---
 
@@ -476,9 +501,9 @@ Main Sequence:
 | Step won't complete | Check that the action's conditions are achievable and its references are assigned |
 | Audio not playing | Verify the AudioClip is assigned and the sequence's Volume is above 0 |
 | Actions not triggering | Verify the action's Step field is assigned and the GameObject is active |
-| Sequence not starting | Check **Start On Awake** is enabled, or call `StartSequence()` manually |
+| Sequence not starting | Check **Start By Itself** is enabled, or call `StartSequence()` manually |
 | Steps fire out of order | Make sure only one action is completing each step — check for duplicate actions |
-| Debug keys not working | Enable **Enable Debug Controls** on the SequenceBehaviour and ensure Input System is installed |
+| Debug keys not working | Enable **Debug Keys** on the SequenceBehaviour and ensure Input System is installed |
 
 ---
 

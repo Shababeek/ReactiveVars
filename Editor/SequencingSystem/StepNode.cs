@@ -74,11 +74,7 @@ namespace Shababeek.Sequencing.Editors
         private string GetDisplayName()
         {
             if (Step == null) return "(null)";
-            var stepName = Step.name;
-            var underscoreIndex = stepName.IndexOf('_');
-            return underscoreIndex >= 0 && underscoreIndex < stepName.Length - 1
-                ? stepName.Substring(underscoreIndex + 1)
-                : stepName;
+            return StepNames.Short(Step);
         }
 
         private void ApplyEntryStyle()

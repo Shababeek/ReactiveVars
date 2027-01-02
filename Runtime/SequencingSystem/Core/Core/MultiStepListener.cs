@@ -22,10 +22,10 @@ namespace Shababeek.Sequencing
         [SerializeField] internal Step[] steps;
         
         [Tooltip("Unity event raised when any step starts.")]
-        [SerializeField] private UnityEvent onStarted;
+        [SerializeField] private UnityEvent onStarted = new();
         
         [Tooltip("Unity event raised when any step completes.")]
-        [SerializeField] private UnityEvent onEnded;
+        [SerializeField] private UnityEvent onEnded = new();
         
         private bool current;
         

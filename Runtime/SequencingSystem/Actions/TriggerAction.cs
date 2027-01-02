@@ -13,7 +13,7 @@ namespace Shababeek.Sequencing
         [SerializeField] private string objectTag;
 
         [Tooltip("Event to invoke when the trigger condition is met.")]
-        [SerializeField] private UnityEvent onTriggerEnter;
+        [SerializeField] private UnityEvent onTriggerEnter = new();
 
         private bool _active = false;
 

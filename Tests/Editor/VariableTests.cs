@@ -125,6 +125,16 @@ namespace Shababeek.ReactiveVars.Tests
             Assert.AreEqual(5f, v.Value);
         }
 
+        [TestCase(3)]
+        [TestCase(3d)]
+        [TestCase("3.0")]
+        public void SetValueConvertsNumbersToTheVariableType(object value)
+        {
+            var v = CreateFloat();
+            v.SetValue(value);
+            Assert.AreEqual(3f, v.Value);
+        }
+
         [Test]
         public void GetValueReturnsBoxedValue()
         {

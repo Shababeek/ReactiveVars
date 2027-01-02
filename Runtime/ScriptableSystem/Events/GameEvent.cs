@@ -1,4 +1,5 @@
 using System;
+using Shababeek.Diagnostics;
 using Shababeek.ReactiveVars.Rx;
 using UnityEngine;
 using UnityEngine.Events;
@@ -107,7 +108,12 @@ namespace Shababeek.ReactiveVars
         /// This method invokes the UnityEvent, which can trigger connected systems
         /// in the inspector, and notifies all subscribers.
         /// </remarks>
-        public virtual void Raise() => onRaised.Invoke();
+        public virtual void Raise()
+        {
+            if (this is ScriptableVariable) ActivityMonitor.Report(ActivityKind.Variable, this, "changed");
+            else ActivityMonitor.Report(ActivityKind.Event, this, "raised");
+            onRaised.Invoke();
+        }
 
 #if UNITY_EDITOR
         internal static Action<GameEvent> LoadedInEditor;

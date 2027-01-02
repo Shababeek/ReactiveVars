@@ -25,10 +25,10 @@ namespace Shababeek.Sequencing
 
         [Header("Events")]
         [Tooltip("Event raised when the sequence starts.")]
-        [SerializeField] private UnityEvent onSequenceStarted;
+        [SerializeField] private UnityEvent onSequenceStarted = new();
 
         [Tooltip("Event raised when the sequence completes.")]
-        [SerializeField] private UnityEvent onSequenceCompleted;
+        [SerializeField] private UnityEvent onSequenceCompleted = new();
 
         [Header("Debug Controls")]
         [Tooltip("Enable keyboard controls for debugging during development.")]

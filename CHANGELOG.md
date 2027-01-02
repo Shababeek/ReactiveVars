@@ -5,6 +5,12 @@ All notable changes to Reactive Vars are recorded here.
 ## [Unreleased]
 
 ### Added
+- `ActivityMonitor` (namespace `Shababeek.Diagnostics`): an editor-only journal of variable changes, raised events and sequence steps, for playtest tools. Nothing is kept or compiled in builds.
+- `ReactiveAssets` (editor): finds or creates variables and events by name from code, without making duplicates.
+- **Condition Action** and **Game Event Action**: complete a step when a variable matches a value, or when an event is raised.
+- The Branching Sequence Inspector shows **Watch Conditions** and can reorder transitions.
+- An Inspector for the Branching Sequence Behaviour, the same as for the Sequence Behaviour.
+- `AbstractSequenceAction.Step` can be set from code, also while the action is enabled.
 - **Comparison Driver**: compares a number with a threshold and writes a `BoolVariable` (health below 20 sets `IsLowHealth`).
 - **Computed Number Driver**: combines two numbers (add, subtract, multiply, divide, percent, min, max, average) into an Int or Float variable.
 - **Bool Logic Driver**: combines several `BoolVariable`s with All, Any, None or Exactly One.
@@ -14,6 +20,9 @@ All notable changes to Reactive Vars are recorded here.
 - **Play Mode Changes** setting on every variable (see Changed).
 
 ### Changed
+- Transitions are edited the same way in the Inspector and in the graph, and described in one line, such as "Pressure > 0.8 → Repair".
+- `AbstractSequenceAction.OnEnable` and `OnDisable` are protected and virtual. An action with its own must override them and call the base.
+- New steps get a name that is not taken, and renaming a step saves once when you finish typing instead of on every key.
 - `VariableContainer.ResetAllVariables` calls `ResetToDefault` instead of the obsolete `Reset`.
 - **Variables revert when Play Mode ends.** Each variable has a **Play Mode Changes** setting, **Revert** by default, so play sessions no longer rewrite variable assets. Set it to **Keep** on the few assets whose Play Mode edits should stick. Existing assets get Revert. Transform and GameObject variables always revert.
 - Subscribers left on variables and events are detached when Play Mode ends.
@@ -26,6 +35,13 @@ All notable changes to Reactive Vars are recorded here.
 - Binders set to **Poll** are now run from one shared update. Binders in **Subscribe** mode no longer have a per-frame update of their own.
 
 ### Fixed
+- Steps and sequence components created from code no longer throw when a sequence starts. Their events were empty until the Inspector had drawn them.
+- Steps of a sequence with an underscore in its name were shown with part of the sequence name in front.
+- Adding an entry to a Step Event Listener logged errors and copied the calls of the entry above it.
+- A missing step in a Branching Sequence could not be removed.
+- The delay of a Sequence Behaviour was hidden unless it started by itself, although it always applies.
+- `SetValue(object)` converts numbers and numeric text to the variable's type, so an int can be written to a `FloatVariable`. The error for values that do not fit names the variable.
+- A sequence action without a step logs a warning when enabled. It used to throw.
 - `Vector2Reference`, `Vector2IntReference` and `Vector3Reference` were missing `[Serializable]`.
 - **Poll mode did nothing on about 20 binders.** Binders with their own `Update` for smoothing (the Color, Fill, Position, Rotation, Scale, Canvas Group and similar binders) hid the base class update that did the polling, so setting them to Poll had no effect.
 

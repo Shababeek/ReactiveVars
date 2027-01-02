@@ -11,10 +11,10 @@ namespace Shababeek.Sequencing
     public class EventAction : AbstractSequenceAction
     {
         [Tooltip("Event raised when the step starts.")]
-        [SerializeField] private UnityEvent onStepStarted;
+        [SerializeField] private UnityEvent onStepStarted = new();
 
         [Tooltip("Event raised when the step is completed.")]
-        [SerializeField] private UnityEvent onStepCompleted;
+        [SerializeField] private UnityEvent onStepCompleted = new();
 
         [Tooltip("If true, the step completes automatically after invoking onStepStarted.")]
         [SerializeField] private bool autoComplete = false;

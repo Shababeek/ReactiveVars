@@ -61,7 +61,7 @@ namespace Shababeek.Sequencing
 
             foreach (var condition in conditions)
             {
-                if (condition == null || condition == this) continue;
+                if (condition == null || condition == this || condition.Step == null) continue;
 
                 condition.Step.OnRaised
                     .Where(status => status == SequenceStatus.Completed)

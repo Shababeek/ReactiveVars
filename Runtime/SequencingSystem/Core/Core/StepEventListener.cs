@@ -100,10 +100,10 @@ namespace Shababeek.Sequencing
             public Step step;
             
             [Tooltip("Unity event raised when the step starts.")]
-            public UnityEvent onStepStarted;
+            public UnityEvent onStepStarted = new();
             
             [Tooltip("Unity event raised when the step completes.")]
-            public UnityEvent onStepCompleted;
+            public UnityEvent onStepCompleted = new();
         }
     }
 }

@@ -397,16 +397,8 @@ namespace Shababeek.Sequencing.Editors
 
         private static string BuildTransitionTooltip(StepTransition transition)
         {
-            if (transition.condition?.Variable == null)
-            {
-                return string.IsNullOrEmpty(transition.label)
-                    ? "Default (unconditional)"
-                    : transition.label;
-            }
-
-            var c = transition.condition;
-            string prefix = string.IsNullOrEmpty(transition.label) ? "" : $"{transition.label}: ";
-            return $"{prefix}{c.Variable.name} {c.Comparison} ?";
+            string text = TransitionGUI.Describe(transition);
+            return string.IsNullOrEmpty(transition.label) ? text : $"{transition.label}: {text}";
         }
 
         #endregion
